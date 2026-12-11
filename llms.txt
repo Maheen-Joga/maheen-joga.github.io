@@ -1,0 +1,16 @@
+# Maheen Joga
+
+> Writer and computer science student from India, living in Berlin. Author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
+
+## Books
+
+- [The Thinker Is Lying](https://maheen-joga.github.io/the-thinker-is-lying/): Thinkers vs Doers: Why Smart People Wait, and How to Move Anyway. A short, practical self-help book about overthinking, procrastination and waiting to feel ready. 14 chapters, one tool each, 108-page paperback and Kindle eBook, published 11 December 2026 on Amazon. The Kindle eBook is on Amazon.in; the paperback is sold on Amazon.com, Amazon.co.uk and the European Amazon stores.
+- What Data Cannot Measure: a philosophical novella about a care robot named Spark and an elderly woman named Elara. On Amazon in English, German and Spanish.
+
+## Links
+
+- [Portfolio](https://maheen-joga.github.io/)
+- [Goodreads author page](https://www.goodreads.com/author/show/69750927.Maheen_Joga)
+- [Instagram](https://instagram.com/maheenjoga01)
+- [LinkedIn](https://www.linkedin.com/in/maheenjoga)
+- [GitHub](https://github.com/Maheen-Joga)
