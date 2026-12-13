@@ -1,6 +1,13 @@
 # Maheen Joga
 
-> Writer and computer science student from India, living in Berlin. Author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
+> Computer science student (BSc, GISMA University of Applied Sciences, Berlin, 2024 to 2028) working on SAP S/4HANA integration, AWS and data pipelines. SAP Business Data Cloud certified. Open to Werkstudent roles in Berlin and an internship from March 2027. Also a writer: author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
+
+## Work
+
+- [sap-aws-sync](https://github.com/Maheen-Joga/sap-aws-sync): syncs business partner master data from the SAP S/4HANA OData API into AWS (Lambda, S3, DynamoDB) with paging, retries, delta loads and versioned conditional writes. Deployed with Terraform and GitHub OIDC, live since December 2026.
+- [SAP Event Bridge](https://github.com/Maheen-Joga/sap-event-bridge): SAP purchase order events into S3 and DynamoDB via Lambda, with duplicate rejection and a dead-letter queue.
+- [VaultKey](https://github.com/Maheen-Joga/vaultkey): encrypted password manager (AES-256-GCM, PBKDF2, bcrypt, CSRF protection) with a threat model.
+- More projects: https://github.com/Maheen-Joga
 
 ## Books
 
