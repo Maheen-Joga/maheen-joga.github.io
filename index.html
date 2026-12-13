@@ -330,6 +330,11 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .g-lane i{transform:none}
 }
 @media (prefers-reduced-transparency:reduce){.nav{background:#0F152C;backdrop-filter:none;-webkit-backdrop-filter:none}.menu{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.cap-out{display:grid;gap:.35rem;font-size:.8125rem}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:.3rem;align-items:end;height:6.5rem}
+.bars i{display:block;height:calc(var(--h)*1%);min-height:2px;border-radius:.35rem .35rem .15rem .15rem;background:var(--ivory);opacity:.85;transition:height .6s var(--ease),background .6s var(--ease)}
+.bars i.lo{background:var(--ember)}
+.bars-x{display:grid;grid-template-columns:repeat(12,1fr);font-size:.625rem;color:var(--mut);text-align:center}
 </style>
 </head>
 <body>
@@ -559,6 +564,35 @@ const demos = {
         v.textContent = fmt(moved);
         n.textContent = `Counted as delivered on ${fmt(known)}, the fourth day after posting (the rule since 2025). ` + (moved > end ? 'The month ends on a weekend, so it moves to Monday. ' : '') + 'This demo skips public holidays; the tool knows all 16 states.'; };
       d.addEventListener('input', run); run(); } },
+  cap: { html: `<div class="d-row"><label><span class="d-label">Requisition total, EUR</span><input class="d-input" type="number" min="0" step="50" id="cp-t" value="4800"></label></div>
+      <div class="d-tabs" role="group" aria-label="Who clicks approve"><button data-u="bob" class="on">Bob, Approver</button><button data-u="carol">Carol, Director</button><button data-u="alice">Alice, requester</button></div>
+      <ul class="finds cap-out" id="cp-out" aria-live="polite"></ul>
+      <p class="d-note">Same matrix as the service: under 1,000 approves itself, from 25,000 only a Director. Alice raised it, so she can never approve it.</p>`,
+    init(el) { const t = $('#cp-t', el), out = $('#cp-out', el); let u = 'bob';
+      const roles = { bob: ['Approver'], carol: ['Approver', 'Director'], alice: ['Requester'] };
+      const draw = () => { const v = Math.max(0, +t.value || 0), need = v < 1000 ? null : v < 25000 ? 'Approver' : 'Director';
+        const rows = [['l', 'SUBMIT', `Total ${v.toLocaleString('de-DE')} EUR, routed to ${need || 'nobody: approved on submit'}`]];
+        if (!need) rows.push(['l', 'DONE', 'Approved by system, written to the audit trail']);
+        else if (u === 'alice') rows.push(['h', '403', 'You cannot approve your own requisition']);
+        else if (!roles[u].includes(need)) rows.push(['h', '403', `This requisition needs the ${need} role`]);
+        else rows.push(['l', 'DONE', `Approved by ${u[0].toUpperCase() + u.slice(1)}. A second approval gets 409: it is already approved`]);
+        out.innerHTML = rows.map(([c, k, x]) => `<li><span class="sev ${c}">${k}</span>${x}</li>`).join(''); };
+      $$('.d-tabs button', el).forEach(b => b.addEventListener('click', () => { u = b.dataset.u; $$('.d-tabs button', el).forEach(x => x.classList.toggle('on', x === b)); draw(); }));
+      t.addEventListener('input', draw); draw(); } },
+  o2c: { html: `<div class="d-tabs" role="group" aria-label="KPI"><button data-k="0" class="on">On-time delivery</button><button data-k="1">Order to cash</button></div>
+      <div class="bars" id="oc-bars"></div><div class="bars-x" id="oc-x"></div>
+      <div class="d-stat"><span class="d-label" id="oc-l"></span><b id="oc-v"></b><i id="oc-n"></i></div>
+      <p class="d-note">From the repository's marts: 12 months of synthetic data in S/4HANA format. Orange marks the three weakest months.</p>`,
+    init(el) { const D = [['N', 80.4, 14.4], ['D', 80.4, 16.8], ['J', 66.7, 16.5], ['F', 62.5, 14.8], ['M', 66.7, 15.9], ['A', 75.7, 16.5], ['M', 69.8, 16.5], ['J', 74.1, 16.2], ['J', 63.6, 16.8], ['A', 70.8, 15.1], ['S', 64.8, 14.9], ['O', 68.0, 16.1]];
+      const bars = $('#oc-bars', el), lab = $('#oc-l', el), val = $('#oc-v', el), note = $('#oc-n', el); let k = 0;
+      bars.innerHTML = D.map(() => '<i></i>').join(''); $('#oc-x', el).innerHTML = D.map(d => `<span>${d[0]}</span>`).join('');
+      const draw = () => { const v = D.map(d => d[k + 1]), mx = Math.max(...v), avg = v.reduce((a, b) => a + b) / v.length;
+        const order = v.map((x, i) => [x, i]).sort((a, b) => k ? b[0] - a[0] : a[0] - b[0]).slice(0, 3).map(p => p[1]);
+        $$('i', bars).forEach((b, i) => { b.style.setProperty('--h', (v[i] / mx * 100).toFixed(1)); b.classList.toggle('lo', order.includes(i)); });
+        lab.textContent = k ? 'Average days from order to last invoice' : 'Orders delivered in full by the requested date';
+        val.textContent = k ? avg.toFixed(1) + ' days' : avg.toFixed(1) + ' %'; note.textContent = k ? 'lower is better' : '6 in 10 late orders had a partial delivery'; };
+      $$('.d-tabs button', el).forEach(b => b.addEventListener('click', () => { k = +b.dataset.k; $$('.d-tabs button', el).forEach(x => x.classList.toggle('on', x === b)); draw(); }));
+      draw(); } },
   sync: { html: `<span class="d-label">A delta run, simulated in your browser</span><ul class="finds sync-log" id="sy-log" aria-live="polite"></ul><button class="d-btn" id="sy-r">Run sync</button><p class="d-note">Same steps as the real code. It runs live on AWS every six hours against the SAP sandbox; the first run loaded 7,695 business partners.</p>`,
     init(el) { const log = $('#sy-log', el), btn = $('#sy-r', el); let run = 0;
       const steps = [['GET', 'A_BusinessPartner, changed or created since the last watermark minus one day'], ['429', 'SAP throttled the call. Waiting as Retry-After says, then retrying'], ['OK', 'Page 1: 100 partners. Following the next link'], ['OK', 'Page 2: 37 partners'], ['CHECK', '2 partners rejected by data-quality rules and kept for review'], ['WRITE', '128 written to DynamoDB, 7 skipped because a newer version is stored'], ['DONE', 'Raw pages archived to S3. Watermark moves forward only now']];
@@ -617,6 +651,8 @@ const demos = {
 };
 const work = [
   ['sync', '0,167,225', 'Integration', 'SAP, AWS, Python', 'sap-aws-sync', 'Moves business partner data from SAP S/4HANA into AWS the way production integrations must: paging, retries on throttling, delta loads with a watermark, data-quality checks and writes that never overwrite newer data. Live on AWS since December 2026: the first run loaded 7,695 business partners and rejected 2 that failed quality checks. Built in public, real bugs and fixes included.', ['Live on AWS', 'OData V2', 'Lambda, S3, DynamoDB', 'Terraform'], 'https://github.com/Maheen-Joga/sap-aws-sync', 'Repository'],
+  ['cap', '0,143,211', 'SAP BTP', 'SAP CAP, Node.js', 'cap-procurement-service', 'Purchase requisition approvals as a side-by-side SAP extension. The server prices each requisition and routes it by amount to an Approver or a Director. Nobody can approve their own spend, two approvers clicking at once can\'t both win, and every step lands in an audit trail. Suppliers come from the S/4HANA Business Partner API, and blocked ones can\'t be ordered from.', ['20 tests', 'OData V4', 'Segregation of duties'], 'https://github.com/Maheen-Joga/cap-procurement-service', 'Repository'],
+  ['o2c', '41,182,166', 'Data', 'dbt, DuckDB, SQL', 's4-order-analytics', 'Turns S/4HANA sales orders, deliveries and invoices into order-to-cash KPIs. The dbt models deduplicate delta loads, parse OData dates, count an item as delivered only when every partial delivery is in, and leave cancelled invoices out. 36 data tests run on every build, and one flags the orders whose header total disagrees with their items.', ['36 data tests', '17 tests', 'Synthetic S/4 data'], 'https://github.com/Maheen-Joga/s4-order-analytics', 'Repository'],
   ['vault', '255,106,43', 'Security', 'Python, Flask', 'VaultKey', 'An encrypted password manager. AES-256-GCM entries, PBKDF2 key derivation, bcrypt logins, CSRF checks and an audit log. Ships with a threat model that states its limits.', ['22 tests', 'CI', 'Threat model'], 'https://github.com/Maheen-Joga/vaultkey', 'Repository'],
   ['slot', '25,194,168', 'Operations', 'Python', 'Warehouse Slotting Optimizer', 'Puts fast-moving items closer to the picker and measures the walk. In the repository benchmark on synthetic orders, popularity slotting cut return-route distance by about 53%.', ['27 tests', 'Forecast backtest', 'Standard library only'], 'https://github.com/Maheen-Joga/warehouse-slotting-optimizer', 'Repository'],
   ['wort', '74,107,255', 'Language', 'Translation kit', 'WORTZUG', 'A German trainer. Every translation comes back as structured data with formal and colloquial variants and a word-by-word lexicon with der, die, das.', ['24 offline tests', 'Bring your own key'], 'https://github.com/Maheen-Joga/wortzug-kit', 'Repository'],
@@ -652,7 +688,7 @@ const st = $('#scrubtext'), keys = ['Berlin.', 'warehouse', 'floor,', 'books.'];
 st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span${keys.includes(w) ? ' class="k"' : ''}>${w}</span>`).join(' ');
 const words = $$('span', st);
 const mqA = $('#mqA'), mqB = $('#mqB'), row = a => [...a, ...a].map(s => `<span>${s}</span><b></b>`).join('');
-mqA.innerHTML = row(['SAP S/4HANA', 'OData', 'AWS Lambda', 'DynamoDB', 'Terraform', 'Python', 'SQL', 'Flask', 'Cloudflare Workers', 'GitHub Actions']);
+mqA.innerHTML = row(['SAP S/4HANA', 'SAP CAP', 'OData', 'AWS Lambda', 'DynamoDB', 'Terraform', 'dbt', 'DuckDB', 'Python', 'SQL']);
 mqB.innerHTML = row(['Integration', 'Cloud', 'Data', 'Security', 'Operations', 'Integration', 'Cloud', 'Data', 'Security', 'Writing']);
 
 // ---------- layout cache: all reads happen here, never in the frame loop ----------
