@@ -1,6 +1,6 @@
 # Maheen Joga
 
-> Computer science student (BSc, GISMA University of Applied Sciences, Berlin, 2024 to 2028) working on SAP S/4HANA integration, AWS and data pipelines. SAP Business Data Cloud certified. Open to Werkstudent roles in Berlin and an internship from March 2027. Also a writer: author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
+> Computer science student (BSc, GISMA University of Applied Sciences, Berlin, 2024 to 2028) working on SAP S/4HANA integration, AWS and data pipelines. Completed the SAP Business Data Cloud course. Open to Werkstudent roles in Berlin and an internship from March 2027. Also a writer: author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
 
 ## Work
 
