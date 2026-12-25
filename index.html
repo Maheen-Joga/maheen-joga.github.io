@@ -30,8 +30,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout idea: layered hero (name behind a cut-out portrait, warm and cool light) that the page
-   slides over as a sheet > short intro with the facts a recruiter needs > sticky deck of six project
-   cards with live demos > all other projects as rows that open > route-line timeline > skills >
+   slides over as a sheet > short intro with the facts a recruiter needs > sticky deck of three project
+   cards with live demos > four more as rows that open > route-line timeline > skills >
    ember panel with two books > contact.
    One night world: blue-black ground, ivory type, ember signal, gold for data. */
 :root{
@@ -170,54 +170,21 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .d-stat span{flex-basis:100%}
 .d-stat b{font:700 2rem/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .d-stat i{font-style:normal;color:var(--ember);font-weight:500;font-size:.875rem}
-.wz{display:grid;gap:.8rem;transition:opacity .35s var(--ease)}
-.wz p{font:500 clamp(1.15rem,1.9vw,1.5rem)/1.2 var(--display);letter-spacing:-.02em;margin-top:.15rem}
-.wz .en{color:var(--mut)}
-.lex{display:flex;flex-wrap:wrap;gap:.4rem}
-.lex li{font-size:.8125rem;padding:.3rem .75rem;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ln)}
-.lex b{font-weight:600;margin-right:.3rem}
-.lex .der b{color:#86A6FF}.lex .die b{color:#FF93B4}.lex .das b{color:var(--gold)}
-.lex span{color:var(--mut);margin-left:.4rem}
-.br{display:grid;gap:.8rem}
-.br-btns{display:flex;flex-wrap:wrap;gap:.5rem}
-.br-log{min-height:3.2rem;font:400 .8125rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold)}
-.br-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.br-row div{padding:.7rem .8rem;border-radius:.9rem;box-shadow:inset 0 0 0 1px var(--ln);background:rgba(243,238,228,.04)}
-.br-row b{display:block;font:700 1.6rem/1 var(--display);font-variant-numeric:tabular-nums;margin-top:.25rem}
 .d-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
 .d-row label{display:grid;gap:.3rem;flex:1;min-width:8rem}
 .d-row .d-input{padding:.6rem .8rem;font:500 .9rem var(--body);color-scheme:dark}
 .verdict{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.1 var(--display);letter-spacing:-.03em}
 .verdict.bad{color:#FF8A7A}.verdict.good{color:#7EE0A8}
-.d-area{width:100%;min-height:7.5rem;resize:vertical;background:rgba(243,238,228,.06);border:0;box-shadow:inset 0 0 0 1px var(--ln);border-radius:.9rem;padding:.75rem .9rem;color:var(--ivory);font:400 .75rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .finds{display:grid;gap:.35rem;font-size:.8125rem}
 .finds li{display:flex;gap:.5rem;align-items:baseline}
 .sev{font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;padding:.1rem .45rem;border-radius:99px;box-shadow:inset 0 0 0 1px currentColor}
 .sev.h{color:#FF8A7A}.sev.m{color:var(--gold)}.sev.l{color:var(--mut)}
-.ss-out{font:400 .75rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:#CBD2E0;max-height:9.5em;overflow:auto}
-.ss-out mark{background:rgba(126,224,168,.16);color:#7EE0A8;border-radius:3px;padding:0 .15em}
 .dawn{position:relative;flex:1;min-height:14rem;margin:-.35rem;border-radius:1.1rem;overflow:hidden;background:linear-gradient(#0A2547,#0F4476 60%,#2C6AA6);touch-action:pan-y;--t:.3;--g:.6}
 .dawn .lit{position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(255,170,90,.7));opacity:var(--g);transition:opacity .5s var(--ease)}
 .arm{position:absolute;left:50%;bottom:-60%;height:135%;width:0;transform-origin:50% 100%;transform:rotate(calc((var(--t) - .5)*110deg));transition:transform .5s var(--ease)}
 .arm i{position:absolute;top:0;left:-2.2rem;width:4.4rem;height:4.4rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE7B5,#FFB347 60%,#FF7A2B);box-shadow:0 0 3rem 1rem rgba(255,170,80,.45)}
 .hill{position:absolute;left:-15%;right:-15%;bottom:-68%;height:100%;border-radius:50%;background:#06182F}
 .dawn span{position:absolute;left:1rem;bottom:.85rem;font-size:.78rem;color:rgba(243,238,228,.8)}
-.board{--c:min(2rem,7.4vw);align-self:center;display:grid;grid-template-columns:repeat(9,var(--c));grid-auto-rows:var(--c);
-  background-image:linear-gradient(rgba(243,238,228,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(243,238,228,.16) 1px,transparent 1px);background-size:var(--c) var(--c);background-position:calc(var(--c)/2) calc(var(--c)/2)}
-.board button{border:0;background:none;padding:0;cursor:pointer;position:relative}
-.board button::after{content:"";position:absolute;inset:13%;border-radius:50%;transform:scale(0);transition:transform .45s var(--ease)}
-.board button:not(.s1):not(.s2):hover::after{background:rgba(243,238,228,.22);transform:scale(.6)}
-.board .s1::after{background:var(--ivory);transform:scale(1)}
-.board .s2::after{background:var(--ember);transform:scale(1)}
-.board .last::after{box-shadow:0 0 0 3px rgba(243,238,228,.22)}
-.gm-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.875rem}
-.gantt{display:grid;gap:.6rem}
-.g-row{display:grid;grid-template-columns:1.75rem 1fr;align-items:center;gap:.5rem;font-size:.75rem;color:var(--mut)}
-.g-lane{position:relative;height:1.2rem;border-radius:99px;background:rgba(243,238,228,.05)}
-.g-lane i{position:absolute;top:0;bottom:0;left:calc(var(--s)*9.09%);width:calc(var(--l)*9.09%);border-radius:99px;background:var(--ivory);transform-origin:0 50%;transform:scaleX(0)}
-.g-lane i.hot{background:var(--ember)}
-.play .g-lane i{animation:fill calc(var(--l)*.45s) linear calc(var(--s)*.45s) forwards}
-@keyframes fill{to{transform:scaleX(1)}}
 
 /* MORE: every other project, one row each. The demo is built when the row opens */
 .more{margin-top:clamp(4rem,10vh,7rem);padding:0 calc(var(--gut) - clamp(.5rem,2vw,1.5rem));display:grid;gap:3rem}
@@ -342,12 +309,10 @@ html:not(.js) .demo{display:none}
   .stackon .proj-copy{gap:.6rem}
   .stackon .proj-copy p,.stackon .d-note{font-size:.875rem;line-height:1.45}
   .stackon .proj-core{padding:1.35rem}
-  .stackon .board{--c:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
   .js .mask>span,.js [data-r]{opacity:1;transform:none}
-  .g-lane i{transform:none}
 }
 @media (prefers-reduced-transparency:reduce){.nav{background:#0F152C;backdrop-filter:none;-webkit-backdrop-filter:none}.menu{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}}
 .cap-out{display:grid;gap:.35rem;font-size:.8125rem}
@@ -407,7 +372,7 @@ html:not(.js) .demo{display:none}
 
 <section class="work" id="work" data-f="work">
   <header class="work-head">
-    <h2 class="mask"><span>Six projects you can try right here.</span></h2>
+    <h2 class="mask"><span>Three projects you can try right here.</span></h2>
     <p data-r style="--d:.1s">Each card has a small demo that runs in your browser. The code and tests are on GitHub.</p>
   </header>
   <div class="stack" id="stack">
@@ -441,126 +406,40 @@ html:not(.js) .demo{display:none}
       </div>
       <div class="demo" data-r style="--d:.12s" data-demo="o2c"></div>
     </div><i class="proj-dim"></i></div></article>
-    <!-- project:VaultKey -->
-    <article class="proj" style="--i:3;--tint-c:255,106,43"><div class="proj-in"><div class="proj-core">
-      <div class="proj-copy">
-        <div class="proj-meta"><span>Security</span><span>Python, Flask</span></div>
-        <h3>VaultKey</h3><p>A password manager with AES-256-GCM encryption, PBKDF2 key derivation, bcrypt logins and CSRF protection. The threat model says plainly what it does not protect against yet.</p>
-        <ul class="chips"><li>22 tests</li><li>Threat model</li></ul>
-        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/vaultkey" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for VaultKey</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-      </div>
-      <div class="demo" data-r style="--d:.12s" data-demo="vault"></div>
-    </div><i class="proj-dim"></i></div></article>
-    <!-- project:Warehouse Slotting Optimizer -->
-    <article class="proj" style="--i:4;--tint-c:25,194,168"><div class="proj-in"><div class="proj-core">
-      <div class="proj-copy">
-        <div class="proj-meta"><span>Operations</span><span>Python</span></div>
-        <h3>Warehouse Slotting Optimizer</h3><p>Puts fast-moving items closer to the picker and measures the walk. On the repository benchmark with synthetic orders, it cut the walking distance per order by 53%.</p>
-        <ul class="chips"><li>27 tests</li><li>Forecast backtest</li><li>Standard library only</li></ul>
-        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/warehouse-slotting-optimizer" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for Warehouse Slotting Optimizer</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-      </div>
-      <div class="demo" data-r style="--d:.12s" data-demo="slot"></div>
-    </div><i class="proj-dim"></i></div></article>
-    <!-- project:ArbZG Shift Check -->
-    <article class="proj" style="--i:5;--tint-c:255,170,90"><div class="proj-in"><div class="proj-core">
-      <div class="proj-copy">
-        <div class="proj-meta"><span>HR tech</span><span>Python</span></div>
-        <h3>ArbZG Shift Check</h3><p>Checks shift rosters against the German Working Hours Act: rest periods, breaks, daily hours, Sundays, holidays and night work. Every finding names its legal section. The idea came from warehouse rosters.</p>
-        <ul class="chips"><li>126 tests</li><li>All 16 states</li><li>Not legal advice</li></ul>
-        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/arbzg-shift-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for ArbZG Shift Check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-      </div>
-      <div class="demo" data-r style="--d:.12s" data-demo="shift"></div>
-    </div><i class="proj-dim"></i></div></article>
   </div>
   <div class="more" id="more">
     <div data-r>
-      <h3>Cloud and privacy tools</h3>
-      <!-- project:SAP Event Bridge -->
-      <details class="row"><summary><b>SAP Event Bridge</b><span>Purchase order events into S3 and DynamoDB, each stored once</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+      <h3>Also built</h3>
+      <!-- project:VaultKey -->
+      <details class="row"><summary><b>VaultKey</b><span>Encrypted password manager with a written threat model</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
         <div class="row-in">
-          <div class="proj-copy"><p>Takes purchase order events from a mock SAP source, checks them and stores each one once. Bad events go to a dead-letter queue. Written as CloudFormation and Lambda and tested against mocked AWS. It is not deployed to a real account.</p>
-            <ul class="chips"><li>76 tests</li><li>AWS Lambda</li><li>CloudFormation</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/sap-event-bridge" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for SAP Event Bridge</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          <div class="proj-copy"><p>AES-256-GCM encryption, PBKDF2 key derivation, bcrypt logins and CSRF protection. The threat model says plainly what it does not protect against yet.</p>
+            <ul class="chips"><li>Python, Flask</li><li>22 tests</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/vaultkey" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for VaultKey</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
           </div>
-          <div class="demo" data-demo="bridge"></div>
+          <div class="demo" data-demo="vault"></div>
         </div>
       </details>
-      <!-- project:dsgvo-audit -->
-      <details class="row"><summary><b>dsgvo-audit</b><span>Finds common GDPR problems in websites and Python projects</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+      <!-- project:Warehouse Slotting Optimizer -->
+      <details class="row"><summary><b>Warehouse Slotting Optimizer</b><span>Places fast-moving items so pickers walk less</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
         <div class="row-in">
-          <div class="proj-copy"><p>Scans a website or app for the problems that get German projects into trouble: Google Fonts from Google, trackers before consent, passwords in logs. Each finding cites the law or ruling and the fix.</p>
-            <ul class="chips"><li>86 tests</li><li>14 rules</li><li>Claude skill</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/dsgvo-audit" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for dsgvo-audit</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          <div class="proj-copy"><p>Puts fast-moving items closer to the picker and measures the walk. On the repository benchmark with synthetic orders, it cut the walking distance per order by 53%.</p>
+            <ul class="chips"><li>Python</li><li>27 tests</li><li>Forecast backtest</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/warehouse-slotting-optimizer" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for Warehouse Slotting Optimizer</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
           </div>
-          <div class="demo" data-demo="gdpr"></div>
+          <div class="demo" data-demo="slot"></div>
         </div>
       </details>
-      <!-- project:share-safe -->
-      <details class="row"><summary><b>share-safe</b><span>Masks secrets and personal data before you share a log</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+      <!-- project:ArbZG Shift Check -->
+      <details class="row"><summary><b>ArbZG Shift Check</b><span>Checks shift rosters against German working-time law</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
         <div class="row-in">
-          <div class="proj-copy"><p>API keys, passwords, emails and IP addresses become placeholders. The same value always gets the same placeholder, so the log still makes sense.</p>
-            <ul class="chips"><li>63 tests</li><li>No dependencies</li><li>Claude skill</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/share-safe" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for share-safe</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          <div class="proj-copy"><p>Covers rest periods, breaks, daily hours, Sundays, holidays and night work. Every finding names its legal section. The idea came from warehouse rosters.</p>
+            <ul class="chips"><li>Python</li><li>126 tests</li><li>Not legal advice</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/arbzg-shift-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for ArbZG Shift Check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
           </div>
-          <div class="demo" data-demo="safe"></div>
+          <div class="demo" data-demo="shift"></div>
         </div>
       </details>
-    </div>
-    <div data-r>
-      <h3>Tools for living in Germany</h3>
-      <!-- project:mietvertrag-check -->
-      <details class="row"><summary><b>mietvertrag-check</b><span>Flags rental contract clauses that courts have struck down</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Reads a German rental contract and flags fixed renovation schedules, oversized deposits, small-repair caps and pet bans. Each finding quotes the clause and cites the ruling or law, in English or German.</p>
-            <ul class="chips"><li>73 tests</li><li>27 rules</li><li>Claude skill</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/mietvertrag-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for mietvertrag-check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-          </div>
-          <div class="demo" data-demo="miet"></div>
-        </div>
-      </details>
-      <!-- project:nebenkosten-check -->
-      <details class="row"><summary><b>nebenkosten-check</b><span>Checks a German service-charge statement (in progress)</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Will check whether the statement came after the 12-month deadline, which costs a landlord may not pass on, and whether the sums are right, each with its legal basis. I am building it in public, step by step.</p>
-            <ul class="chips"><li>In progress</li><li>§ 556 BGB</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/nebenkosten-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for nebenkosten-check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-          </div>
-          <div class="demo" data-demo="nk"></div>
-        </div>
-      </details>
-      <!-- project:german-letters -->
-      <details class="row"><summary><b>german-letters</b><span>Formal German letters with the deadline worked out</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Writes a cancellation, an objection or a GDPR request in the DIN 5008 layout, calculates the deadline and explains every paragraph in English.</p>
-            <ul class="chips"><li>72 tests</li><li>DIN 5008</li><li>Claude skill</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/german-letters" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for german-letters</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-          </div>
-          <div class="demo" data-demo="brief"></div>
-        </div>
-      </details>
-      <!-- project:lebenslauf -->
-      <details class="row"><summary><b>lebenslauf</b><span>A German CV and cover letter from one JSON file</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Builds a tabular CV with CEFR language levels, compares it with the job ad and converts foreign grades to the German scale.</p>
-            <ul class="chips"><li>67 tests</li><li>No dependencies</li><li>Claude skill</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/lebenslauf" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for lebenslauf</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-          </div>
-          <div class="demo" data-demo="cv"></div>
-        </div>
-      </details>
-      <!-- project:WortZug Kit -->
-      <details class="row"><summary><b>WortZug Kit</b><span>German translation with grammar you can learn from</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Every translation comes back as structured data, with a formal and a colloquial version and a word list with der, die and das.</p>
-            <ul class="chips"><li>24 tests</li><li>Bring your own key</li></ul>
-            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/wortzug-kit" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for WortZug Kit</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
-          </div>
-          <div class="demo" data-demo="wort"></div>
-        </div>
-      </details>
-    </div>
-    <div data-r>
-      <h3>Client, university and research work</h3>
       <!-- project:Rising Tutors -->
       <details class="row"><summary><b>Rising Tutors</b><span>Website for a coaching class in Bharuch, India</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
         <div class="row-in">
@@ -571,27 +450,8 @@ html:not(.js) .demo{display:none}
           <div class="demo" data-demo="dawn"></div>
         </div>
       </details>
-      <!-- project:Gomoku Agent -->
-      <details class="row"><summary><b>Gomoku Agent</b><span>A five-in-a-row player for a university AI tournament</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>Built to compete in my university AI tournament. You can play a smaller version of it here. The tournament code is not public yet.</p>
-            <ul class="chips"><li>Tournament entry</li></ul>
-            
-          </div>
-          <div class="demo" data-demo="gomoku"></div>
-        </div>
-      </details>
-      <!-- project:PA-ESJF Scheduling -->
-      <details class="row"><summary><b>PA-ESJF Scheduling</b><span>Co-authored paper on CPU scheduling, submitted for publication</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
-        <div class="row-in">
-          <div class="proj-copy"><p>A hybrid algorithm that combines Enhanced Shortest Job First with preemptive priority. The paper is not public yet.</p>
-            <ul class="chips"><li>Co-authored</li><li>Submitted</li></ul>
-            
-          </div>
-          <div class="demo" data-demo="gantt"></div>
-        </div>
-      </details>
     </div>
+    <div data-r><a class="btn ghost magnet" href="https://github.com/Maheen-Joga?tab=repositories" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>All projects on GitHub</span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
   </div>
 </section>
 
@@ -605,7 +465,7 @@ html:not(.js) .demo{display:none}
     <li class="stop" data-r><small>February 2026 to now</small><h3>HR Assistant, Amazon Berlin</h3><p>I support hiring from CV screening to the first day, and keep employee data and onboarding documents correct. Promoted from the sorting floor within three months.</p></li>
     <li class="stop" data-r><small>November 2025 to February 2026</small><h3>Sortation Associate, Amazon Berlin</h3><p>Near-zero error rate in Pick and Stage. Innovation Pin for a LEAN process improvement and a set of ergonomic proposals.</p></li>
     <li class="stop" data-r><small>June to August 2025</small><h3>Product Development Intern, Data Vision</h3><p>Remote internship. I maintained a live product in Python, helped build a new one in Django, and worked on testing, debugging and technical documentation.</p></li>
-    <li class="stop" data-r><small>2024 to 2028</small><h3>BSc Computer Science, GISMA Berlin</h3><p>Projects in AI and machine learning, cyber security, computer networks and statistical modelling, including a multi-user TCP chat server and a normalised MySQL clinic database.</p></li>
+    <li class="stop" data-r><small>2024 to 2028</small><h3>BSc Computer Science, GISMA Berlin</h3><p>Projects in AI and machine learning, cyber security, computer networks and statistical modelling, including a multi-user TCP chat server and a normalised MySQL clinic database. Co-author of a paper on CPU scheduling, submitted for publication.</p></li>
     <li class="stop" data-r><small>June 2023 to July 2024</small><h3>IELTS Tutor and Branch Manager, Alif Academic</h3><p>Taught English exam preparation in Bharuch, India, and ran the branch day to day.</p></li>
   </ol>
 </section>
@@ -716,26 +576,6 @@ const demos = {
         if (!out) { pk.style.transform = `translate(0px,${bins.offsetHeight}px)`; return; }
         let r = Math.random() * tot, i = 0; while ((r -= pop[i]) > 0 && i < N - 1) i++;
         const c = cells[lay[mode][i]]; pk.style.transform = `translate(${c.offsetLeft + c.offsetWidth / 2}px,${c.offsetTop + c.offsetHeight / 2}px)`; }, 1000); } },
-  wort: { html: `<div class="wz" id="wz"><div><span class="d-label">English</span><p class="en" id="wz-en"></p></div><div><span class="d-label">Formal</span><p id="wz-f"></p></div>
-      <div><span class="d-label">Colloquial</span><p id="wz-c"></p></div><ul class="lex" id="wz-lex"></ul></div><button class="d-btn" id="wz-n">Next sentence</button>`,
-    init(el) { const S = [
-        ['The train leaves at eight.', 'Der Zug fährt um acht Uhr ab.', 'Der Zug fährt um acht.', [['der', 'Zug', 'train'], ['die', 'Uhr', "clock, o'clock"], ['', 'abfahren', 'to depart']]],
-        ['Could I have the bill, please?', 'Könnte ich bitte die Rechnung bekommen?', 'Kann ich zahlen?', [['die', 'Rechnung', 'bill'], ['', 'bekommen', 'to get'], ['', 'zahlen', 'to pay']]],
-        ['Do you have the book?', 'Haben Sie das Buch?', 'Hast du das Buch?', [['das', 'Buch', 'book'], ['', 'haben', 'to have'], ['', 'Sie / du', 'you, formal / informal']]]];
-      const wz = $('#wz', el); let k = 0;
-      const show = () => { const [en, f, c, lex] = S[k % S.length]; $('#wz-en', el).textContent = en; $('#wz-f', el).textContent = f; $('#wz-c', el).textContent = c;
-        $('#wz-lex', el).innerHTML = lex.map(([a, w, m]) => `<li class="${a}">${a ? `<b>${a}</b>` : ''}${w}<span>${m}</span></li>`).join(''); wz.style.opacity = 1; };
-      $('#wz-n', el).addEventListener('click', () => { k++; wz.style.opacity = 0; setTimeout(show, reduce ? 0 : 280); }); show(); } },
-  bridge: { html: `<div class="br"><span class="d-label">Send an event to the bridge</span><div class="br-btns"><button class="d-btn" data-e="ok">New purchase order</button><button class="d-btn" data-e="dup">Same event again</button><button class="d-btn" data-e="bad">Broken event</button></div>
-      <p class="br-log" id="br-log" aria-live="polite">Nothing sent yet.</p>
-      <div class="br-row"><div><span class="d-label">Stored</span><b id="br-p">0</b></div><div><span class="d-label">Duplicate</span><b id="br-d">0</b></div><div><span class="d-label">Rejected</span><b id="br-r">0</b></div></div>
-      <p class="d-note">Illustration of the rules in the repository. The bridge is not deployed, and this page does not call AWS.</p></div>`,
-    init(el) { const seen = new Set(), n = { p: 0, d: 0, r: 0 }, log = $('#br-log', el); let id = 4500000000, last = null;
-      const out = (k, t) => { n[k]++; $('#br-' + k, el).textContent = n[k]; log.textContent = t; };
-      $$('[data-e]', el).forEach(b => b.addEventListener('click', () => { const e = b.dataset.e;
-        if (e === 'ok') { last = 'PO ' + (++id); seen.add(last); out('p', last + ' is valid and new. Archived to S3, written to DynamoDB.'); }
-        else if (e === 'dup') { if (!last) { log.textContent = 'Send a purchase order first, then replay it.'; return; } out('d', last + ' was already stored. The conditional write refuses it, no second row.'); }
-        else out('r', 'Event fails validation (no purchase order id). Sent to the dead-letter queue and kept in S3 for review.'); })); } },
   shift: { html: `<div class="d-row"><label><span class="d-label">Late shift ends</span><input class="d-input" type="time" id="sh-a" value="22:00"></label>
       <label><span class="d-label">Next shift starts</span><input class="d-input" type="time" id="sh-b" value="06:00"></label></div>
       <p class="verdict" id="sh-v" aria-live="polite"></p><p class="d-note" id="sh-n"></p>`,
@@ -744,27 +584,6 @@ const demos = {
         v.textContent = `${h}:${mm} h rest`; v.className = 'verdict ' + (ok ? 'good' : 'bad');
         n.textContent = ok ? 'Meets the 11 hours of § 5 ArbZG.' : `REST_UNDER_11H, § 5 Abs. 1 ArbZG: ${Math.floor((660 - gap) / 60)}:${String((660 - gap) % 60).padStart(2, '0')} h short. The full tool also checks breaks, daily hours, Sundays and night work.`; };
       a.addEventListener('input', run); b.addEventListener('input', run); run(); } },
-  gdpr: { html: `<span class="d-label">Paste some HTML</span><textarea class="d-area" id="gd-in" spellcheck="false"></textarea><ul class="finds" id="gd-out" aria-live="polite"></ul>`,
-    init(el) { const inp = $('#gd-in', el), out = $('#gd-out', el);
-      inp.value = '<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">\n<script src="https://www.googletagmanager.com/gtag/js?id=G-1"><\/script>\n<iframe src="https://www.youtube.com/embed/abc"></iframe>\n<form action="http://shop.example-store.de/newsletter">'; // dsgvo-audit: ignore (sample text for the demo, never loaded)
-      const R = [[/fonts\.(googleapis|gstatic)\.com/i, 'h', 'Google Fonts loaded from Google', 'LG München I, 3 O 17493/20'],
-        [/googletagmanager\.com|google-analytics\.com|connect\.facebook\.net|static\.hotjar\.com|clarity\.ms/i, 'h', 'Tracker and no consent tool', '§ 25 TDDDG'],
-        [/youtube\.com\/embed|google\.[a-z.]+\/maps\/embed|player\.vimeo\.com/i, 'm', 'Embed loads on page view', '§ 25 TDDDG'],
-        [/(action\s*=\s*|fetch\(\s*)["']http:\/\/(?!localhost)/i, 'm', 'Data sent over plain HTTP', 'GDPR Art. 32']];
-      const run = () => { const hits = R.filter(([re]) => re.test(inp.value));
-        out.innerHTML = hits.length ? hits.map(([, s, t, l]) => `<li><span class="sev ${s}">${s === 'h' ? 'high' : 'medium'}</span>${t}<span class="d-note">${l}</span></li>`).join('')
-          : '<li class="d-note">No findings in this snippet. The real scanner has 14 rules and runs on whole projects.</li>'; };
-      inp.addEventListener('input', run); run(); } },
-  brief: { html: `<div class="d-row"><label><span class="d-label">Date on the Bescheid</span><input class="d-input" type="date" id="bf-d" value="2026-11-20"></label></div>
-      <div><span class="d-label">Your Widerspruch must arrive by</span><p class="verdict good" id="bf-v" aria-live="polite"></p></div><p class="d-note" id="bf-n"></p>`,
-    init(el) { const d = $('#bf-d', el), v = $('#bf-v', el), n = $('#bf-n', el), fmt = x => x.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
-      const run = () => { if (!d.value) return; const p = new Date(d.value + 'T00:00:00Z'), known = new Date(p); known.setUTCDate(p.getUTCDate() + 4);
-        const end = new Date(known), day = known.getUTCDate(); end.setUTCDate(1); end.setUTCMonth(end.getUTCMonth() + 1);
-        end.setUTCDate(Math.min(day, new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate()));
-        const moved = new Date(end); while ([0, 6].includes(moved.getUTCDay())) moved.setUTCDate(moved.getUTCDate() + 1);
-        v.textContent = fmt(moved);
-        n.textContent = `Counted as delivered on ${fmt(known)}, the fourth day after posting (the rule since 2025). ` + (moved > end ? 'The month ends on a weekend, so it moves to Monday. ' : '') + 'This demo skips public holidays; the tool knows all 16 states.'; };
-      d.addEventListener('input', run); run(); } },
   cap: { html: `<div class="d-row"><label><span class="d-label">Requisition total, EUR</span><input class="d-input" type="number" min="0" step="50" id="cp-t" value="4800"></label></div>
       <div class="d-tabs" role="group" aria-label="Who clicks approve"><button data-u="bob" class="on">Bob, Approver</button><button data-u="carol">Carol, Director</button><button data-u="alice">Alice, requester</button></div>
       <ul class="finds cap-out" id="cp-out" aria-live="polite"></ul>
@@ -797,77 +616,19 @@ const demos = {
   sync: { html: `<span class="d-label">A delta run, simulated in your browser</span><ul class="finds sync-log" id="sy-log" aria-live="polite"></ul><button class="d-btn" id="sy-r">Run sync</button><p class="d-note">Same steps as the real code. It runs live on AWS every six hours against the SAP sandbox; the first run loaded 7,695 business partners.</p>`,
     init(el) { const log = $('#sy-log', el), btn = $('#sy-r', el); let run = 0;
       const steps = [['GET', 'A_BusinessPartner, changed or created since the last watermark minus one day'], ['429', 'SAP throttled the call. Waiting as Retry-After says, then retrying'], ['OK', 'Page 1: 100 partners. Following the next link'], ['OK', 'Page 2: 37 partners'], ['CHECK', '2 partners rejected by data-quality rules and kept for review'], ['WRITE', '128 written to DynamoDB, 7 skipped because a newer version is stored'], ['DONE', 'Raw pages archived to S3. Watermark moves forward only now']];
-      const go = () => { const id = ++run; log.innerHTML = ''; steps.forEach(([k, t], i) => setTimeout(() => { if (id !== run) return; log.insertAdjacentHTML('beforeend', `<li><span class="sev ${k === '429' ? 'm' : 'l'}">${k}</span>${t}</li>`); }, i * 420)); };
+      const go = () => { const id = ++run; log.innerHTML = steps.map(([k, t]) => `<li style="visibility:hidden"><span class="sev ${k === '429' ? 'm' : 'l'}">${k}</span>${t}</li>`).join('');
+        $$('li', log).forEach((li, i) => setTimeout(() => { if (id === run) li.style.visibility = ''; }, reduce ? 0 : i * 420)); };
       btn.addEventListener('click', go); go(); } },
-  nk: { html: `<div class="d-row"><label><span class="d-label">Billing period ended</span><input class="d-input" type="date" id="nk-e" value="2024-12-31"></label><label><span class="d-label">Statement reached you</span><input class="d-input" type="date" id="nk-r" value="2026-01-08"></label></div>
-      <div><span class="d-label">Result</span><p class="verdict" id="nk-v" aria-live="polite"></p></div><p class="d-note" id="nk-n"></p>`,
-    init(el) { const e = $('#nk-e', el), r = $('#nk-r', el), v = $('#nk-v', el), n = $('#nk-n', el);
-      const eom = (d, m) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m + 1, 0));
-      const f = d => d.toLocaleDateString('de-DE', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });
-      const run = () => { if (!e.value || !r.value) return; const end = new Date(e.value + 'T00:00:00Z'), got = new Date(r.value + 'T00:00:00Z');
-        const due = eom(end, 12), obj = eom(got, 12), late = got > due;
-        v.textContent = late ? 'Too late: no back payment owed' : 'On time'; v.className = 'verdict' + (late ? ' good' : '');
-        n.textContent = `It had to reach you by ${f(due)} (§ 556 Abs. 3 BGB). You can object until ${f(obj)}. A refund is owed either way.`; };
-      [e, r].forEach(i => i.addEventListener('input', run)); run(); } },
-  miet: { html: `<span class="d-label">Paste a clause from your lease</span><textarea class="d-area" id="mc-in" spellcheck="false"></textarea><ul class="finds" id="mc-out" aria-live="polite"></ul>`,
-    init(el) { const inp = $('#mc-in', el), out = $('#mc-out', el);
-      inp.value = 'Der Mieter ist verpflichtet, Küche und Bad alle 3 Jahre zu renovieren.\nDie Kaution beträgt vier Monatsmieten.\nDie Haltung von Haustieren ist untersagt.';
-      const R = [[/alle\s+\d+\s+jahre|spätestens\s+(nach|alle)\s+\d+\s+jahren?/i, 'Fixed renovation schedule, likely void', 'BGH VIII ZR 361/03'],
-        [/(vier|fünf|sechs|4|5|6)\s+(monats|netto|kalt)?mieten/i, 'Deposit above three months’ rent', '§ 551 Abs. 1 BGB'],
-        [/(haustier|tierhaltung)\w*[^.]*(untersagt|verboten|nicht\s+gestattet)/i, 'Blanket pet ban, invalid', 'BGH VIII ZR 168/12'],
-        [/bei\s+(auszug|beendigung)[^.]*(renovier|streich|tapezier)/i, 'Renovation on move-out regardless of condition', 'BGH VIII ZR 308/02']];
-      const run = () => { const hits = R.filter(([re]) => re.test(inp.value));
-        out.innerHTML = hits.length ? hits.map(([, t, l]) => `<li><span class="sev h">invalid</span>${t}<span class="d-note">${l}</span></li>`).join('')
-          : '<li class="d-note">No findings in this text. The full tool checks 27 rules on the whole contract.</li>'; };
-      inp.addEventListener('input', run); run(); } },
-  cv: { html: `<div class="d-row"><label><span class="d-label">Your grade</span><input class="d-input" type="number" step="0.1" id="cv-g" value="8.4"></label><label><span class="d-label">Best possible</span><input class="d-input" type="number" step="0.1" id="cv-b" value="10"></label><label><span class="d-label">Lowest pass</span><input class="d-input" type="number" step="0.1" id="cv-p" value="4"></label></div>
-      <div><span class="d-label">On the German scale</span><p class="verdict good" id="cv-v" aria-live="polite"></p></div><p class="d-note">Modified Bavarian formula, the one German universities and employers use: 1 + 3 × (best − grade) / (best − pass).</p>`,
-    init(el) { const g = $('#cv-g', el), b = $('#cv-b', el), p = $('#cv-p', el), v = $('#cv-v', el);
-      const run = () => { const G = +g.value, B = +b.value, P = +p.value; if (B === P) { v.textContent = '–'; return; } const x = 1 + 3 * (B - G) / (B - P);
-        if (x < 1 || x > 4) { v.textContent = 'Outside the passing range'; v.className = 'verdict bad'; return; } v.textContent = x.toFixed(1).replace('.', ','); v.className = 'verdict good'; };
-      [g, b, p].forEach(i => i.addEventListener('input', run)); run(); } },
-  safe: { html: `<span class="d-label">Before you paste a log</span><textarea class="d-area" id="ss-in" spellcheck="false"></textarea><span class="d-label">What gets shared</span><div class="ss-out" id="ss-out" aria-live="polite"></div>`,
-    init(el) { const inp = $('#ss-in', el), out = $('#ss-out', el), tok = 'gh' + 'p_' + 'r4Nd0mDemoT0kenOnly' + 'x9Kq2Lw8Zp3Vb7Ty1';
-      inp.value = `ERROR charge failed for maria@gmail.com from 84.163.22.17\nDB postgres://shop:Winter2026!@db1.internal:5432\nGITHUB_TOKEN=${tok}\nretry for maria@gmail.com`;
-      const R = [['GITHUB_TOKEN', /\bgh[pousr]_[A-Za-z0-9]{36,}/g], ['PASSWORD', /(?<=:\/\/[^\s:\/@]+:)[^\s@\/]+(?=@)/g],
-        ['EMAIL', /\b[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g], ['IP', /\b(?:\d{1,3}\.){3}\d{1,3}\b/g]];
-      const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-      const run = () => { const map = new Map(), n = {}; let t = inp.value;
-        for (const [lab, re] of R) t = t.replace(re, v => { const k = lab + v; if (!map.has(k)) { n[lab] = (n[lab] || 0) + 1; map.set(k, `\u0000${lab}_${n[lab]}\u0001`); } return map.get(k); });
-        out.innerHTML = esc(t).replace(/\u0000(\w+)\u0001/g, '<mark>&lt;$1&gt;</mark>'); };
-      inp.addEventListener('input', run); run(); } },
   dawn: { html: `<div class="dawn" id="dawn"><i class="lit"></i><div class="arm"><i></i></div><i class="hill"></i><span>Move across to raise the sun</span></div>`,
     init(el) { const d = $('#dawn', el); d.addEventListener('pointermove', e => { const r = d.getBoundingClientRect(), t = clamp((e.clientX - r.left) / r.width);
-      d.style.setProperty('--t', t.toFixed(3)); d.style.setProperty('--g', (1 - Math.abs(t - .5) * 2).toFixed(3)); }); } },
-  gomoku: { html: `<div class="board" id="gm-b" role="group" aria-label="Gomoku board, 9 by 9"></div><div class="gm-bar"><span id="gm-s" aria-live="polite"></span><button class="d-btn" id="gm-r">New game</button></div>
-      <p class="d-note">A small agent written for this page. Simpler than my tournament entry.</p>`,
-    init(el) { const N = 9, b = $('#gm-b', el), st = $('#gm-s', el), dirs = [[1, 0], [0, 1], [1, 1], [1, -1]]; let g, over, gid = 0;
-      b.innerHTML = [...Array(N * N)].map((_, i) => `<button tabindex="${i ? -1 : 0}" aria-label="Row ${(i / N | 0) + 1}, column ${i % N + 1}"></button>`).join(''); const cells = $$('button', b);
-      const at = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? -1 : g[y * N + x];
-      // length of the line through (x,y) if `who` plays there, and how many ends stay open
-      const line = (x, y, dx, dy, who) => { let n = 1, open = 0; for (const s of [1, -1]) { let i = 1; while (at(x + dx * i * s, y + dy * i * s) === who) { n++; i++; } if (at(x + dx * i * s, y + dy * i * s) === 0) open++; } return [n, open]; };
-      const val = (n, o) => n >= 5 ? 1e6 : o === 0 ? 0 : [0, 1, 10, 110, 1300][n] * (o === 2 ? 3 : 1);
-      const score = (x, y, who) => dirs.reduce((t, [dx, dy]) => { const [n, o] = line(x, y, dx, dy, who); return t + val(n, o); }, 0);
-      const wins = (i, who) => dirs.some(([dx, dy]) => line(i % N, i / N | 0, dx, dy, who)[0] >= 5);
-      const put = (i, who) => { g[i] = who; cells.forEach(c => c.classList.remove('last')); cells[i].classList.add('s' + who, 'last'); };
-      const reset = () => { gid++; g = Array(N * N).fill(0); over = false; cells.forEach(c => c.className = ''); st.textContent = 'Your move. Get five in a row.'; };
-      const reply = () => { let best = -1, bi = -1; g.forEach((v, i) => { if (v) return; const x = i % N, y = i / N | 0, s = score(x, y, 2) * 1.15 + score(x, y, 1) + (8 - Math.abs(x - 4) - Math.abs(y - 4)) * .1; if (s > best) { best = s; bi = i; } });
-        if (bi < 0) { over = true; st.textContent = 'Draw.'; return; } put(bi, 2); if (wins(bi, 2)) { over = true; st.textContent = 'The agent wins. Again?'; } else st.textContent = 'Your move.'; };
-      b.addEventListener('click', e => { const i = cells.indexOf(e.target.closest('button')); if (i < 0 || over || g[i]) return; put(i, 1);
-        if (wins(i, 1)) { over = true; st.textContent = 'You win. Five in a row.'; return; } st.textContent = 'Thinking'; over = true; const id = gid; setTimeout(() => { if (id !== gid) return; over = false; reply(); }, 260); });
-      b.addEventListener('keydown', e => { const m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: N, ArrowUp: -N }[e.key], i = cells.indexOf(document.activeElement); if (!m || i < 0) return;
-        e.preventDefault(); const c = cells[i + m]; if (!c) return; cells[i].tabIndex = -1; c.tabIndex = 0; c.focus(); });
-      $('#gm-r', el).addEventListener('click', reset); reset(); } },
-  gantt: { html: `<div class="gantt" id="gantt">${[[[0, 2], [4, 2]], [[2, 2, 1]], [[6, 2]], [[8, 3]]].map((segs, r) => `<div class="g-row"><span>P${r + 1}</span><div class="g-lane">${segs.map(([s, l, h]) => `<i class="${h ? 'hot' : ''}" style="--s:${s};--l:${l}"></i>`).join('')}</div></div>`).join('')}</div>
-      <button class="d-btn" id="gt-r">Replay</button><p class="d-note">Illustration. P2 arrives with higher priority and takes the CPU. P1 resumes after it.</p>`,
-    init(el) { const g = $('#gantt', el); $('#gt-r', el).addEventListener('click', () => { g.classList.remove('play'); void g.offsetWidth; g.classList.add('play'); }); } }
+      d.style.setProperty('--t', t.toFixed(3)); d.style.setProperty('--g', (1 - Math.abs(t - .5) * 2).toFixed(3)); }); } }
 };
 const projs = $$('.proj'), projIn = $$('.proj-in'), projDim = $$('.proj-dim'), projP = projs.map(() => -1);
 const build = el => { const d = demos[el.dataset.demo]; el.innerHTML = d.html; d.init(el);
   $$('.d-tabs button', el).forEach((b, i, all) => { const mark = () => all.forEach(x => x.setAttribute('aria-pressed', x.classList.contains('on'))); mark(); b.addEventListener('click', mark); }); };
 $$('.proj .demo').forEach(build);
 $$('.row').forEach(r => r.addEventListener('toggle', () => { const el = $('.demo', r);
-  if (r.open && !el.firstChild) { build(el); const g = $('.gantt', el); if (g) g.classList.add('play'); } measure(); }));
+  if (r.open && !el.firstChild) build(el); measure(); }));
 if (fine) $$('.proj-core').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
 
 // ---------- text splitting ----------
@@ -974,7 +735,7 @@ function frame(now) {
 
 // ---------- observers, menu, anchors, clock ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in');
-  const g = $('.gantt', e.target); if (g) g.classList.add('play'); io.unobserve(e.target); }), { threshold: .15 });
+  io.unobserve(e.target); }), { threshold: .15 });
 $$('[data-r],.mask').forEach(e => io.observe(e));
 const near = new IntersectionObserver(es => es.forEach(e => { F[e.target.dataset.f] = e.isIntersecting; first = true; }), { rootMargin: '20% 0px' });
 $$('[data-f]').forEach(e => near.observe(e));
