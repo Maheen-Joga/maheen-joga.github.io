@@ -1,11 +1,14 @@
 # Maheen Joga
 
-> Computer science student (BSc, GISMA University of Applied Sciences, Berlin, 2024 to 2028) working on SAP S/4HANA integration, AWS and data pipelines. Completed the SAP Business Data Cloud course. Open to Werkstudent roles in Berlin and an internship from March 2027. Also a writer: author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
+> Computer science student (BSc, GISMA University of Applied Sciences, Berlin, 2024 to 2028) working on SAP S/4HANA integration, AWS and data pipelines. HR Assistant at Amazon Berlin. Completed the course Introducing SAP Business Data Cloud. English fluent, Hindi native, German B1. Open to Werkstudent roles in Berlin from February 2027 and an internship from March 2027. Also a writer: author of the self-help book The Thinker Is Lying (2026) and the novella What Data Cannot Measure.
 
 ## Work
 
-- [sap-aws-sync](https://github.com/Maheen-Joga/sap-aws-sync): syncs business partner master data from the SAP S/4HANA OData API into AWS (Lambda, S3, DynamoDB) with paging, retries, delta loads and versioned conditional writes. Deployed with Terraform and GitHub OIDC, live since December 2026.
-- [SAP Event Bridge](https://github.com/Maheen-Joga/sap-event-bridge): SAP purchase order events into S3 and DynamoDB via Lambda, with duplicate rejection and a dead-letter queue.
+- [CV (PDF)](https://maheen-joga.github.io/Maheen-Joga-CV.pdf)
+- [sap-aws-sync](https://github.com/Maheen-Joga/sap-aws-sync): syncs business partner data from the SAP S/4HANA sandbox into AWS (Lambda, S3, DynamoDB) with paging, retries, delta loads and versioned conditional writes. Deployed with Terraform and GitHub OIDC, live since December 2026.
+- [cap-procurement-service](https://github.com/Maheen-Joga/cap-procurement-service): purchase requisition approvals on the SAP Cloud Application Programming Model, with budgets, routing by amount and segregation of duties.
+- [s4-order-analytics](https://github.com/Maheen-Joga/s4-order-analytics): dbt and DuckDB pipeline that turns S/4HANA orders, deliveries and invoices into order-to-cash KPIs. Synthetic data.
+- [SAP Event Bridge](https://github.com/Maheen-Joga/sap-event-bridge): mock SAP purchase order events into S3 and DynamoDB via Lambda, with duplicate rejection and a dead-letter queue. Not deployed.
 - [VaultKey](https://github.com/Maheen-Joga/vaultkey): encrypted password manager (AES-256-GCM, PBKDF2, bcrypt, CSRF protection) with a threat model.
 - More projects: https://github.com/Maheen-Joga
 

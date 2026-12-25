@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
    <meta name="google-site-verification" content="rL7lfe6nE5FBahVxJ1xofdRPHDvRi5yXxDuuwzXjj8U" />
 <title>Maheen Joga · Cloud and SAP Integration · Berlin</title>
-<meta name="description" content="Maheen Joga, computer science student in Berlin building SAP S/4HANA integrations on AWS. Completed the SAP Business Data Cloud course. Open to Werkstudent roles and a March 2027 internship.">
+<meta name="description" content="Maheen Joga, computer science student in Berlin. SAP S/4HANA integration on AWS, SAP CAP and dbt data pipelines, all tested and public. Open to Werkstudent roles from February 2027 and an internship from March 2027.">
 <meta property="og:title" content="Maheen Joga · Cloud and SAP Integration · Berlin">
-<meta property="og:description" content="SAP S/4HANA to AWS integration, live and tested. Open to Werkstudent roles in Berlin and an internship from March 2027.">
+<meta property="og:description" content="SAP S/4HANA to AWS, live and tested. Open to Werkstudent roles from February 2027 and an internship from March 2027.">
 <meta property="og:url" content="https://maheen-joga.github.io/">
 <meta property="og:type" content="profile">
+<meta property="og:image" content="https://maheen-joga.github.io/img/maheen-joga-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maheen Joga, computer science student in Berlin. SAP S/4HANA, AWS and data pipelines.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maheen-joga.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://maheen-joga.github.io/#person","name":"Maheen Joga","url":"https://maheen-joga.github.io/",
- "description":"Computer science student in Berlin working on SAP S/4HANA integration, AWS and data pipelines. Open to Werkstudent roles and an internship from March 2027. Also the author of The Thinker Is Lying and the novella What Data Cannot Measure.",
+ "description":"Computer science student in Berlin working on SAP S/4HANA integration, AWS and data pipelines. Open to Werkstudent roles from February 2027 and an internship from March 2027. Also the author of The Thinker Is Lying and the novella What Data Cannot Measure.",
  "jobTitle":"Computer science student, cloud and SAP integration",
  "affiliation":{"@type":"CollegeOrUniversity","name":"GISMA University of Applied Sciences","address":"Berlin, Germany"},
- "knowsAbout":["SAP S/4HANA integration","OData","AWS Lambda","Amazon S3","Amazon DynamoDB","Terraform","Python","SQL","GitHub Actions","Data quality"],
+ "knowsAbout":["SAP S/4HANA integration","OData","AWS Lambda","Amazon S3","Amazon DynamoDB","Terraform","SAP CAP","dbt","Python","SQL","GitHub Actions","Data quality"],
  "knowsLanguage":["English","Hindi","German"],
  "homeLocation":{"@type":"Place","name":"Berlin, Germany"},
  "sameAs":["https://www.goodreads.com/author/show/69750927.Maheen_Joga","https://instagram.com/maheenjoga01","https://www.linkedin.com/in/maheenjoga","https://github.com/Maheen-Joga"]}
@@ -26,8 +30,9 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout idea: layered hero (name behind a cut-out portrait, warm and cool light) that the page
-   slides over as a sheet > word-by-word intro > sticky deck of project cards with live demos >
-   route-line timeline > ember panel with a turning book > contact.
+   slides over as a sheet > short intro with the facts a recruiter needs > sticky deck of six project
+   cards with live demos > all other projects as rows that open > route-line timeline > skills >
+   ember panel with two books > contact.
    One night world: blue-black ground, ivory type, ember signal, gold for data. */
 :root{
   --night:#060914; --night2:#0B1022; --card:#0F1730; --ivory:#F3EEE4; --mut:#98A2B8;
@@ -53,9 +58,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .i{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .grain{position:fixed;inset:0;z-index:90;pointer-events:none}
 
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--ln);border-radius:99px;padding:.3rem .8rem;
-  font-size:.6875rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.eyebrow::before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--ember)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* buttons: pill with a nested icon circle */
 .btn{display:inline-flex;border-radius:99px;background:var(--ivory);color:var(--night);font-weight:500;font-size:.9375rem}
@@ -99,7 +102,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .glow{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
 .g1{width:95vmax;height:95vmax;left:var(--fx);bottom:-58vmax;margin-left:-47.5vmax;background:radial-gradient(closest-side,rgba(255,106,43,.55),rgba(255,106,43,.16) 45%,transparent 70%)}
 .g2{width:75vmax;height:75vmax;left:-28vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(61,91,255,.36),transparent 70%)}
-.hero-top{display:none}
 .name{position:absolute;z-index:1;top:5.25rem;left:var(--gut);right:var(--gut);display:flex;flex-direction:column;align-items:flex-start;
   font-size:26vw;font-weight:800;line-height:.82;letter-spacing:-.055em;user-select:none}
 .name>span{display:block;white-space:nowrap;will-change:transform}
@@ -108,20 +110,18 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .fig{position:absolute;z-index:2;bottom:5.5rem;left:var(--fx);height:var(--fh);aspect-ratio:4/5;margin-left:calc(var(--fh)*-.4);will-change:transform}
 .fig::before{content:"";position:absolute;inset:-18% -30% 10%;border-radius:50%;background:radial-gradient(closest-side at 50% 42%,rgba(255,196,107,.3),transparent 72%)}
 .fig img{position:relative;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);animation:figin 1.5s var(--ease) .15s backwards}
-.hero-in::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:32%;background:linear-gradient(transparent,rgba(6,9,20,.94) 60%);pointer-events:none}
+.hero-in::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(6,9,20,.94) 50%);pointer-events:none}
 .hero-copy{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:1.25rem;display:grid;gap:.9rem;animation:rise 1.2s var(--ease) .5s backwards}
 .lede{max-width:24rem;color:var(--mut);font-size:1rem}
 .lede b{color:var(--ivory);font-weight:500}
-.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.8125rem;color:var(--mut)}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.875rem;font-weight:500;color:var(--ivory)}
 .status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ember);animation:ping 2.4s var(--ease) infinite}
 .cta-row{display:flex;flex-wrap:wrap;gap:.6rem}
-.ring{display:none}
 .hero-dim{position:absolute;inset:0;z-index:5;background:var(--night);opacity:0;pointer-events:none}
 @keyframes letter{from{opacity:0;transform:translate3d(0,45%,0) rotate(7deg)}}
 @keyframes figin{from{opacity:0;transform:translate3d(0,6%,0) scale(1.05)}}
 @keyframes rise{from{opacity:0;transform:translate3d(0,2rem,0)}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,106,43,.55)}70%,100%{box-shadow:0 0 0 .6rem rgba(255,106,43,0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* SHEET: everything after the hero rides on this */
 .sheet{position:relative;z-index:1;background:var(--night2);border-radius:2.5rem 2.5rem 0 0;box-shadow:0 -1px 0 rgba(243,238,228,.14),0 -40px 90px rgba(0,0,0,.6)}
@@ -131,13 +131,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .scrubtext .k{color:var(--ember)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;margin-top:1.5rem}
 .facts li{border-top:1px solid var(--ln);padding-top:1rem;font-size:.9375rem;line-height:1.4}
-.facts span{display:block;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:.4rem}
-
-.marquee{overflow:hidden;padding:2rem 0 clamp(4rem,10vh,7rem);display:grid;gap:.5rem}
-.mq{display:flex;width:max-content;will-change:transform;font:700 clamp(2.75rem,8vw,7rem)/1.05 var(--display);letter-spacing:-.04em;white-space:nowrap}
-.mq span{padding:0 .28em;color:transparent;-webkit-text-stroke:1px rgba(243,238,228,.4)}
-.mq span:nth-child(6n+1){color:var(--ivory);-webkit-text-stroke:0}
-.mq b{align-self:center;width:.16em;height:.16em;border-radius:50%;background:var(--ember)}
+.facts span{display:block;font-size:.875rem;color:var(--mut);margin-bottom:.3rem}
 
 /* WORK: deck of cards, each with a live demo */
 .work{background:var(--night);padding:clamp(5rem,14vh,9rem) clamp(.5rem,2vw,1.5rem) clamp(3rem,8vh,6rem)}
@@ -225,9 +219,38 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .play .g-lane i{animation:fill calc(var(--l)*.45s) linear calc(var(--s)*.45s) forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 
+/* MORE: every other project, one row each. The demo is built when the row opens */
+.more{margin-top:clamp(4rem,10vh,7rem);padding:0 calc(var(--gut) - clamp(.5rem,2vw,1.5rem));display:grid;gap:3rem}
+.more h3{font-size:clamp(1.6rem,3vw,2.6rem);margin-bottom:1rem}
+.row{border-top:1px solid var(--ln)}
+.row summary{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:center;padding:1.1rem 0;cursor:pointer;list-style:none}
+.row summary::-webkit-details-marker{display:none}
+.row summary b{font:600 1.1875rem/1.25 var(--display);letter-spacing:-.02em}
+.row summary span{grid-column:1;color:var(--mut);font-size:.9375rem;line-height:1.45}
+.row summary .ico{grid-column:2;grid-row:1/span 2;background:var(--tint);color:var(--ivory)}
+.row[open] summary .ico{transform:rotate(180deg)}
+.row summary:hover .ico{background:rgba(243,238,228,.16)}
+.row-in{display:grid;gap:1.5rem;padding:.25rem 0 2rem}
+.row-in .proj-copy p{max-width:34rem}
+html:not(.js) .demo{display:none}
+
+/* SKILLS */
+.skills{padding:0 var(--gut) clamp(6rem,16vh,10rem);display:grid;gap:2.5rem}
+.skills h2{font-size:clamp(2.2rem,5vw,4.25rem);max-width:12em}
+.skills dl{display:grid;gap:2rem 3rem}
+.skills dt{font:600 1.375rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:.4rem}
+.skills dd{max-width:34rem}
+.skills dd+dd{color:var(--mut);font-size:.9375rem;margin-top:.35rem}
+.skills dd a,.certs a{text-decoration:underline;text-decoration-color:rgba(243,238,228,.35);text-underline-offset:.2em}
+.skills dd a:hover,.certs a:hover{text-decoration-color:var(--ember)}
+.certs{color:var(--mut);max-width:60rem}
+.certs b{color:var(--ivory);font-weight:500}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:101;background:var(--ivory);color:var(--night);padding:.6rem 1.1rem;border-radius:99px;font-weight:500}
+.skip:focus{top:1rem}
+
 /* PATH */
 .path{padding:clamp(6rem,16vh,10rem) var(--gut);display:grid;gap:3rem}
-.path h2,.write h2,.contact h2{font-size:clamp(2.6rem,7vw,6.5rem)}
+.path h2,.skills h2,.write h2,.contact h2{font-size:clamp(2.6rem,7vw,6.5rem)}
 .path-lead p{color:var(--mut);max-width:24rem;margin-top:1.5rem}
 .path-lead h2{margin-top:1.25rem}
 .stops{position:relative;display:grid;gap:2.75rem;padding-left:2.5rem}
@@ -236,7 +259,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .stop{position:relative}
 .stop::before{content:"";position:absolute;left:-2.5rem;top:.3rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--night2);box-shadow:inset 0 0 0 2px rgba(243,238,228,.3);transition:background .6s var(--ease),box-shadow .6s var(--ease),transform .6s var(--ease)}
 .stop.on::before{background:var(--ember);box-shadow:inset 0 0 0 2px var(--ember),0 0 0 .4rem rgba(255,106,43,.16);transform:scale(1.1)}
-.stop small{font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.stop small{font-size:.875rem;color:var(--mut)}
 .stop h3{font-size:clamp(1.5rem,2.6vw,2.4rem);margin:.5rem 0 .6rem}
 .stop p{color:var(--mut);max-width:34rem}
 
@@ -297,19 +320,17 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .hero-in{--fh:min(82dvh,44rem)}
   .hero-in::after{display:none}
   .fig{bottom:0}
-  .hero-top{display:flex;justify-content:space-between;position:absolute;z-index:1;top:5.5rem;left:var(--gut);right:var(--gut);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-variant-numeric:tabular-nums;animation:rise 1.2s var(--ease) .6s backwards}
   .name{top:auto;bottom:calc(var(--fh)*.66);transform:translateY(50%);flex-direction:row;justify-content:space-between;align-items:baseline;font-size:14vw}
   .n2{align-self:auto}
   .hero-copy{right:auto;bottom:2.5rem;max-width:23rem;gap:1.1rem}
-  .ring{display:grid;place-items:center;position:absolute;z-index:4;right:var(--gut);bottom:2.5rem;width:9.5rem;height:9.5rem;border-radius:50%;color:var(--ivory);animation:rise 1.2s var(--ease) .7s backwards}
-  .ring-t{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
-  .ring-t text{font:500 14px var(--body);fill:var(--mut)}
-  .ring-c{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:50%;background:var(--tint);box-shadow:inset 0 0 0 1px var(--ln);transition:background .5s var(--ease)}
-  .ring:hover .ring-c{background:var(--ember);color:var(--night)}
   .facts{grid-template-columns:repeat(4,1fr)}
   .proj-core{grid-template-columns:5fr 6fr;gap:2rem;padding:2rem}
   .proj-copy{padding:.5rem 0 .25rem .5rem}
   .path{grid-template-columns:5fr 7fr;gap:4rem}
+  .skills dl{grid-template-columns:1fr 1fr}
+  .row summary{grid-template-columns:17rem 1fr auto}
+  .row summary span{grid-column:2}.row summary .ico{grid-column:3;grid-row:1}
+  .row-in{grid-template-columns:5fr 6fr;gap:2.5rem;align-items:start}
   .path-lead{position:sticky;top:7rem;align-self:start}
   .write{grid-template-columns:5fr 7fr}
   /* sticky deck, switched on by JS when the screen is big enough */
@@ -341,80 +362,263 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   <symbol id="ar" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
   <symbol id="ad" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></symbol>
 </svg>
+<a class="skip" href="#work">Skip to projects</a>
 <div class="grain" id="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="nav-id" href="#top" aria-label="Maheen Joga, back to top">MJ<i></i></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#work">Work</a><a href="#path">Path</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#path">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
   </nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="#work">Work</a><a href="#path">Path</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#path">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
 </nav>
 
 <main>
 <section class="hero" id="top">
   <div class="hero-in" id="heroIn">
     <div class="glow g2"></div><div class="glow g1" id="g1"></div>
-    <div class="hero-top"><span>Portfolio, 2026</span><span>Berlin, <time class="clock">--:--</time></span></div>
     <h1 class="name" id="name" aria-label="Maheen Joga"><span class="n1" aria-hidden="true">Maheen</span><span class="n2" aria-hidden="true">Joga</span></h1>
     <div class="fig" id="fig"><img src="img/maheen-joga-cut.webp" width="1200" height="1500" alt="Portrait of Maheen Joga"></div>
     <div class="hero-copy" id="heroCopy">
-      <span class="status"><i></i>Open to Werkstudent roles · internship from March 2027</span>
-      <p class="lede"><b>Computer science student in Berlin. SAP Business Data Cloud course completed.</b> I build tested integrations between SAP S/4HANA and the cloud, and the data pipelines behind them.</p>
+      <span class="status"><i></i>Available from February 2027</span>
+      <p class="lede"><b>Computer science student in Berlin.</b> I build tested software that moves business data between SAP S/4HANA, AWS and the reports people rely on.</p>
       <div class="cta-row">
-        <a class="btn down magnet" href="#work"><span class="btn-in">See the work<span class="ico"><svg class="i"><use href="#ad"/></svg></span></span></a>
-        <a class="btn ghost magnet" href="https://github.com/Maheen-Joga" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">GitHub<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>
+        <a class="btn down magnet" href="#work"><span class="btn-in"><span>See the work</span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></span></span></a>
+        <a class="btn ghost magnet" href="Maheen-Joga-CV.pdf" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>CV</span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a>
       </div>
     </div>
-    <a class="ring magnet" href="#about" aria-label="Scroll to about">
-      <svg class="ring-t" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rp" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs>
-        <text><textPath href="#rp" textLength="518" lengthAdjust="spacing">COMPUTER SCIENCE · CLOUD · SECURITY · AUTHOR · BERLIN ·</textPath></text></svg>
-      <span class="ring-c"><svg class="i"><use href="#ad"/></svg></span>
-    </a>
   </div>
   <div class="hero-dim" id="heroDim"></div>
 </section>
 
 <div class="sheet">
 <section class="about" id="about" data-f="about">
-  <div><span class="eyebrow" data-r>About</span></div>
-  <p class="scrubtext" id="scrubtext">I study computer science in Berlin. I work on an Amazon warehouse floor, where I moved from sorting parcels to HR and hiring. I write books. The software I build comes from those places. A password vault. A slotting optimizer. A German trainer. A GDPR scanner. A shift compliance checker. A deadline calculator for German bureaucracy.</p>
+  <p class="scrubtext" id="scrubtext">I study computer science in Berlin and work in HR at an Amazon warehouse. Warehouse shifts taught me how real operations break. So I build software that gets business data right, with tests that prove it.</p>
   <ul class="facts">
-    <li data-r><span>Studies</span>BSc Computer Science, GISMA Berlin, 2024 to 2028</li>
-    <li data-r style="--d:.07s"><span>Works</span>HR Assistant at Amazon. Innovation Pin.</li>
-    <li data-r style="--d:.14s"><span>Builds</span>SAP S/4HANA integrations on AWS, data pipelines, security tools</li>
-    <li data-r style="--d:.21s"><span>Writes</span>Author of the novella What Data Cannot Measure</li>
+    <li data-r style="--d:0.00s"><span>Available</span>Werkstudent from February 2027, up to 20 hours a week. Internship from March 2027.</li>
+    <li data-r style="--d:0.07s"><span>Studies</span>BSc Computer Science, GISMA Berlin. Graduating March 2028.</li>
+    <li data-r style="--d:0.14s"><span>Works</span>HR Assistant at Amazon in Berlin, promoted from the sorting floor.</li>
+    <li data-r style="--d:0.21s"><span>Speaks</span>English fluently, Hindi natively, German at B1.</li>
   </ul>
 </section>
 
-<div class="marquee" aria-hidden="true" data-f="mq"><div class="mq" id="mqA"></div><div class="mq" id="mqB"></div></div>
-
 <section class="work" id="work" data-f="work">
   <header class="work-head">
-    <div><span class="eyebrow" data-r>Selected work</span></div>
-    <h2 class="mask"><span>Things I built. Try them right here.</span></h2>
-    <p data-r style="--d:.1s">Each card runs a small live piece of the idea. Type, toggle, play.</p>
+    <h2 class="mask"><span>Six projects you can try right here.</span></h2>
+    <p data-r style="--d:.1s">Each card has a small demo that runs in your browser. The code and tests are on GitHub.</p>
   </header>
-  <div class="stack" id="stack"></div>
+  <div class="stack" id="stack">
+    <!-- project:sap-aws-sync -->
+    <article class="proj" style="--i:0;--tint-c:0,167,225"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>Integration</span><span>Python, AWS, Terraform</span></div>
+        <h3>sap-aws-sync</h3><p>Copies business partner data from the SAP S/4HANA sandbox into AWS every six hours. It pages through the API, waits when SAP throttles, loads only what changed, and never lets an old record overwrite a newer one. The first live run loaded 7,695 business partners and rejected 2 that failed quality checks.</p>
+        <ul class="chips"><li>Live on AWS</li><li>54 tests</li><li>OData V2</li><li>Lambda, S3, DynamoDB</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/sap-aws-sync" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for sap-aws-sync</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="sync"></div>
+    </div><i class="proj-dim"></i></div></article>
+    <!-- project:cap-procurement-service -->
+    <article class="proj" style="--i:1;--tint-c:0,143,211"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>SAP BTP</span><span>SAP CAP, Node.js</span></div>
+        <h3>cap-procurement-service</h3><p>Purchase requisition approvals as an SAP side-by-side extension. The server prices each requisition, checks the cost-center budget and routes it by amount to an Approver or a Director. You cannot approve your own request, and two approvers clicking at once cannot both win.</p>
+        <ul class="chips"><li>23 tests</li><li>OData V4</li><li>Segregation of duties</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/cap-procurement-service" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for cap-procurement-service</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="cap"></div>
+    </div><i class="proj-dim"></i></div></article>
+    <!-- project:s4-order-analytics -->
+    <article class="proj" style="--i:2;--tint-c:41,182,166"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>Data</span><span>dbt, DuckDB, SQL</span></div>
+        <h3>s4-order-analytics</h3><p>Turns S/4HANA orders, deliveries and invoices into the numbers a sales team watches: on-time delivery, days from order to cash, unbilled backlog. The models remove duplicate loads and count an item as delivered only when every partial delivery is in.</p>
+        <ul class="chips"><li>36 data tests</li><li>18 Python tests</li><li>Synthetic S/4 data</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/s4-order-analytics" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for s4-order-analytics</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="o2c"></div>
+    </div><i class="proj-dim"></i></div></article>
+    <!-- project:VaultKey -->
+    <article class="proj" style="--i:3;--tint-c:255,106,43"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>Security</span><span>Python, Flask</span></div>
+        <h3>VaultKey</h3><p>A password manager with AES-256-GCM encryption, PBKDF2 key derivation, bcrypt logins and CSRF protection. The threat model says plainly what it does not protect against yet.</p>
+        <ul class="chips"><li>22 tests</li><li>Threat model</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/vaultkey" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for VaultKey</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="vault"></div>
+    </div><i class="proj-dim"></i></div></article>
+    <!-- project:Warehouse Slotting Optimizer -->
+    <article class="proj" style="--i:4;--tint-c:25,194,168"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>Operations</span><span>Python</span></div>
+        <h3>Warehouse Slotting Optimizer</h3><p>Puts fast-moving items closer to the picker and measures the walk. On the repository benchmark with synthetic orders, it cut the walking distance per order by 53%.</p>
+        <ul class="chips"><li>27 tests</li><li>Forecast backtest</li><li>Standard library only</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/warehouse-slotting-optimizer" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for Warehouse Slotting Optimizer</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="slot"></div>
+    </div><i class="proj-dim"></i></div></article>
+    <!-- project:ArbZG Shift Check -->
+    <article class="proj" style="--i:5;--tint-c:255,170,90"><div class="proj-in"><div class="proj-core">
+      <div class="proj-copy">
+        <div class="proj-meta"><span>HR tech</span><span>Python</span></div>
+        <h3>ArbZG Shift Check</h3><p>Checks shift rosters against the German Working Hours Act: rest periods, breaks, daily hours, Sundays, holidays and night work. Every finding names its legal section. The idea came from warehouse rosters.</p>
+        <ul class="chips"><li>126 tests</li><li>All 16 states</li><li>Not legal advice</li></ul>
+        <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/arbzg-shift-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for ArbZG Shift Check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+      </div>
+      <div class="demo" data-r style="--d:.12s" data-demo="shift"></div>
+    </div><i class="proj-dim"></i></div></article>
+  </div>
+  <div class="more" id="more">
+    <div data-r>
+      <h3>Cloud and privacy tools</h3>
+      <!-- project:SAP Event Bridge -->
+      <details class="row"><summary><b>SAP Event Bridge</b><span>Purchase order events into S3 and DynamoDB, each stored once</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Takes purchase order events from a mock SAP source, checks them and stores each one once. Bad events go to a dead-letter queue. Written as CloudFormation and Lambda and tested against mocked AWS. It is not deployed to a real account.</p>
+            <ul class="chips"><li>76 tests</li><li>AWS Lambda</li><li>CloudFormation</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/sap-event-bridge" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for SAP Event Bridge</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="bridge"></div>
+        </div>
+      </details>
+      <!-- project:dsgvo-audit -->
+      <details class="row"><summary><b>dsgvo-audit</b><span>Finds common GDPR problems in websites and Python projects</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Scans a website or app for the problems that get German projects into trouble: Google Fonts from Google, trackers before consent, passwords in logs. Each finding cites the law or ruling and the fix.</p>
+            <ul class="chips"><li>86 tests</li><li>14 rules</li><li>Claude skill</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/dsgvo-audit" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for dsgvo-audit</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="gdpr"></div>
+        </div>
+      </details>
+      <!-- project:share-safe -->
+      <details class="row"><summary><b>share-safe</b><span>Masks secrets and personal data before you share a log</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>API keys, passwords, emails and IP addresses become placeholders. The same value always gets the same placeholder, so the log still makes sense.</p>
+            <ul class="chips"><li>63 tests</li><li>No dependencies</li><li>Claude skill</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/share-safe" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for share-safe</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="safe"></div>
+        </div>
+      </details>
+    </div>
+    <div data-r>
+      <h3>Tools for living in Germany</h3>
+      <!-- project:mietvertrag-check -->
+      <details class="row"><summary><b>mietvertrag-check</b><span>Flags rental contract clauses that courts have struck down</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Reads a German rental contract and flags fixed renovation schedules, oversized deposits, small-repair caps and pet bans. Each finding quotes the clause and cites the ruling or law, in English or German.</p>
+            <ul class="chips"><li>73 tests</li><li>27 rules</li><li>Claude skill</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/mietvertrag-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for mietvertrag-check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="miet"></div>
+        </div>
+      </details>
+      <!-- project:nebenkosten-check -->
+      <details class="row"><summary><b>nebenkosten-check</b><span>Checks a German service-charge statement (in progress)</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Will check whether the statement came after the 12-month deadline, which costs a landlord may not pass on, and whether the sums are right, each with its legal basis. I am building it in public, step by step.</p>
+            <ul class="chips"><li>In progress</li><li>§ 556 BGB</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/nebenkosten-check" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for nebenkosten-check</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="nk"></div>
+        </div>
+      </details>
+      <!-- project:german-letters -->
+      <details class="row"><summary><b>german-letters</b><span>Formal German letters with the deadline worked out</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Writes a cancellation, an objection or a GDPR request in the DIN 5008 layout, calculates the deadline and explains every paragraph in English.</p>
+            <ul class="chips"><li>72 tests</li><li>DIN 5008</li><li>Claude skill</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/german-letters" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for german-letters</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="brief"></div>
+        </div>
+      </details>
+      <!-- project:lebenslauf -->
+      <details class="row"><summary><b>lebenslauf</b><span>A German CV and cover letter from one JSON file</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Builds a tabular CV with CEFR language levels, compares it with the job ad and converts foreign grades to the German scale.</p>
+            <ul class="chips"><li>67 tests</li><li>No dependencies</li><li>Claude skill</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/lebenslauf" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for lebenslauf</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="cv"></div>
+        </div>
+      </details>
+      <!-- project:WortZug Kit -->
+      <details class="row"><summary><b>WortZug Kit</b><span>German translation with grammar you can learn from</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Every translation comes back as structured data, with a formal and a colloquial version and a word list with der, die and das.</p>
+            <ul class="chips"><li>24 tests</li><li>Bring your own key</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://github.com/Maheen-Joga/wortzug-kit" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Code<span class="sr"> for WortZug Kit</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="wort"></div>
+        </div>
+      </details>
+    </div>
+    <div data-r>
+      <h3>Client, university and research work</h3>
+      <!-- project:Rising Tutors -->
+      <details class="row"><summary><b>Rising Tutors</b><span>Website for a coaching class in Bharuch, India</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>A website built around a sunrise that follows the visitor down the page, plus a question-paper builder on Cloudflare Workers and D1. Launching soon.</p>
+            <ul class="chips"><li>Client project</li><li>Cloudflare</li></ul>
+            <div class="proj-foot"><a class="btn ghost magnet" href="https://risingtutors.in" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>Website<span class="sr"> for Rising Tutors</span></span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a></div>
+          </div>
+          <div class="demo" data-demo="dawn"></div>
+        </div>
+      </details>
+      <!-- project:Gomoku Agent -->
+      <details class="row"><summary><b>Gomoku Agent</b><span>A five-in-a-row player for a university AI tournament</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>Built to compete in my university AI tournament. You can play a smaller version of it here. The tournament code is not public yet.</p>
+            <ul class="chips"><li>Tournament entry</li></ul>
+            
+          </div>
+          <div class="demo" data-demo="gomoku"></div>
+        </div>
+      </details>
+      <!-- project:PA-ESJF Scheduling -->
+      <details class="row"><summary><b>PA-ESJF Scheduling</b><span>Co-authored paper on CPU scheduling, submitted for publication</span><i class="ico"><svg class="i" aria-hidden="true"><use href="#ad"/></svg></i></summary>
+        <div class="row-in">
+          <div class="proj-copy"><p>A hybrid algorithm that combines Enhanced Shortest Job First with preemptive priority. The paper is not public yet.</p>
+            <ul class="chips"><li>Co-authored</li><li>Submitted</li></ul>
+            
+          </div>
+          <div class="demo" data-demo="gantt"></div>
+        </div>
+      </details>
+    </div>
+  </div>
 </section>
 
 <section class="path" id="path">
   <div class="path-lead">
-    <span class="eyebrow" data-r>Path</span>
     <h2 class="mask"><span>From the floor <em>up.</em></span></h2>
-    <p data-r style="--d:.12s">Warehouse shifts taught me how real operations break. University gives me the tools to fix them.</p>
+    <p data-r style="--d:.12s">From sorting parcels to hiring people, while I study and build software.</p>
   </div>
   <ol class="stops" id="stops" data-f="path">
     <li class="route" aria-hidden="true"><i id="routeFill"></i></li>
-    <li class="stop" data-r><small>Work</small><h3>Amazon, Berlin</h3><p>Started as a Sortation Associate, then moved to HR Assistant and Hiring Assistant. Innovation Pin for near-zero errors in Pick and Stage, ergonomic proposals and a LEAN process improvement.</p></li>
-    <li class="stop" data-r><small>Study, 2024 to 2028</small><h3>GISMA University of Applied Sciences</h3><p>BSc Computer Science. Projects in AI and machine learning, cyber security, computer networks and statistical modelling.</p></li>
-    <li class="stop" data-r><small>Cloud track</small><h3>AWS and SAP</h3><p>SAP Business Data Cloud course completed. AWS Solutions Architect Fundamentals completed. Aiming at cloud and integration work in the German enterprise market.</p></li>
-    <li class="stop" data-r><small>Languages</small><h3>English, Hindi, German</h3><p>English and Hindi fluent. German A2 completed, B1 in progress.</p></li>
-    <li class="stop" data-r><small>Next</small><h3>Internship from March 2027</h3><p>Open to Werkstudent roles in Berlin before then.</p></li>
+    <li class="stop" data-r><small>February 2026 to now</small><h3>HR Assistant, Amazon Berlin</h3><p>I support hiring from CV screening to the first day, and keep employee data and onboarding documents correct. Promoted from the sorting floor within three months.</p></li>
+    <li class="stop" data-r><small>November 2025 to February 2026</small><h3>Sortation Associate, Amazon Berlin</h3><p>Near-zero error rate in Pick and Stage. Innovation Pin for a LEAN process improvement and a set of ergonomic proposals.</p></li>
+    <li class="stop" data-r><small>June to August 2025</small><h3>Product Development Intern, Data Vision</h3><p>Remote internship. I maintained a live product in Python, helped build a new one in Django, and worked on testing, debugging and technical documentation.</p></li>
+    <li class="stop" data-r><small>2024 to 2028</small><h3>BSc Computer Science, GISMA Berlin</h3><p>Projects in AI and machine learning, cyber security, computer networks and statistical modelling, including a multi-user TCP chat server and a normalised MySQL clinic database.</p></li>
+    <li class="stop" data-r><small>June 2023 to July 2024</small><h3>IELTS Tutor and Branch Manager, Alif Academic</h3><p>Taught English exam preparation in Bharuch, India, and ran the branch day to day.</p></li>
   </ol>
+</section>
+
+<section class="skills" id="skills">
+  <h2 data-r>What I use, and where I used it</h2>
+  <dl>
+    <div data-r><dt>SAP</dt><dd>S/4HANA OData APIs, Cloud Application Programming Model (CAP), CDS</dd><dd>In <a href="https://github.com/Maheen-Joga/sap-aws-sync">sap-aws-sync</a> and <a href="https://github.com/Maheen-Joga/cap-procurement-service">cap-procurement-service</a></dd></div>
+    <div data-r><dt>Cloud</dt><dd>AWS Lambda, S3, DynamoDB, EventBridge, Terraform, CloudFormation, GitHub Actions</dd><dd>In <a href="https://github.com/Maheen-Joga/sap-aws-sync">sap-aws-sync</a> and <a href="https://github.com/Maheen-Joga/sap-event-bridge">SAP Event Bridge</a></dd></div>
+    <div data-r><dt>Data</dt><dd>SQL, dbt, DuckDB, MySQL, R, data-quality tests</dd><dd>In <a href="https://github.com/Maheen-Joga/s4-order-analytics">s4-order-analytics</a>, an <a href="https://github.com/Maheen-Joga/Employee-Attribution">attrition analysis in R</a> and a <a href="https://github.com/Maheen-Joga/Clinic-Management-System-DB">clinic database</a></dd></div>
+    <div data-r><dt>Software</dt><dd>Python, Flask, Django, Node.js, pytest</dd><dd>In <a href="https://github.com/Maheen-Joga/vaultkey">VaultKey</a>, the tools above and my internship at Data Vision</dd></div>
+  </dl>
+  <p class="certs" data-r><b>Courses completed:</b> <a href="https://badger.learning.sap.com/verify/xakic-doheb-rifut-hober-nimug" target="_blank" rel="noopener">Introducing SAP Business Data Cloud</a> (SAP, 2025), Fundamentals of Architecting on AWS, AWS SimuLearn Cloud Computing Essentials and Cloud First Steps (2026).</p>
 </section>
 
 <section class="write" id="writing" data-f="writing">
@@ -423,33 +627,31 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
     <div class="book" id="book"><div class="front"><img src="img/what-data-cannot-measure.webp" width="760" height="1140" alt="Book cover: What Data Cannot Measure, a novella by Maheen Joga. A house with one lit window under a night sky."></div></div>
   </div>
   <div class="write-copy">
-    <span class="eyebrow" data-r>Writing</span>
     <h2 class="mask"><span>Two <em>books.</em></span></h2>
     <div class="bk" data-r style="--d:.1s">
       <span class="new">New &middot; December 2026</span>
       <h3><em>The Thinker Is Lying</em></h3>
       <p>Thinkers vs Doers. A short, practical book about overthinking, procrastination and waiting to feel ready, and how to start anyway. Paperback and Kindle on Amazon.</p>
-      <a class="link" href="the-thinker-is-lying/" data-cur="Open">About the book <svg class="i"><use href="#ar"/></svg></a>
+      <a class="link" href="the-thinker-is-lying/" data-cur="Open">About the book <svg class="i" aria-hidden="true"><use href="#ar"/></svg></a>
     </div>
     <div class="bk" data-r style="--d:.16s">
       <h3><em>What Data Cannot Measure</em></h3>
       <p>My debut novella. Spark is a care robot. Elara is the elderly woman in its care. Published on Amazon in English, German and Spanish.</p>
     </div>
-    <a class="link" data-r style="--d:.2s" href="https://instagram.com/maheenjoga01" target="_blank" rel="noopener" data-cur="Open">Philosophy and books on Instagram, @maheenjoga01 <svg class="i"><use href="#ar"/></svg></a>
+    <a class="link" data-r style="--d:.2s" href="https://instagram.com/maheenjoga01" target="_blank" rel="noopener" data-cur="Open">Philosophy and books on Instagram, @maheenjoga01 <svg class="i" aria-hidden="true"><use href="#ar"/></svg></a>
   </div>
 </section>
 
 <section class="contact" id="contact" data-f="contact">
-  <div><span class="eyebrow" data-r>Contact</span></div>
   <h2 id="big">Hiring in Berlin? Let's <em>talk.</em></h2>
-  <p data-r style="--d:.12s">Werkstudent roles now, internship from March 2027. Cloud, integration, security or operations tooling.</p>
+  <p data-r style="--d:.12s">Werkstudent roles from February 2027, up to 20 hours a week in the semester. Internship from March 2027. Software, data, cloud or SAP.</p>
   <div class="cta-row" data-r style="--d:.18s">
-    <a class="btn magnet" href="mailto:maheenger06@gmail.com" data-cur="Write"><span class="btn-in">maheenger06@gmail.com<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>
-    <a class="btn ghost magnet" href="https://www.linkedin.com/in/maheenjoga" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">LinkedIn<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>
-    <a class="btn ghost magnet" href="https://github.com/Maheen-Joga" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">GitHub<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>
-    <a class="btn ghost magnet" href="https://instagram.com/maheenjoga01" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">Instagram<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>
+    <a class="btn magnet" href="mailto:maheenger06@gmail.com" data-cur="Write"><span class="btn-in">maheenger06@gmail.com<span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a>
+    <a class="btn ghost magnet" href="https://www.linkedin.com/in/maheenjoga" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">LinkedIn<span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a>
+    <a class="btn ghost magnet" href="https://github.com/Maheen-Joga" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">GitHub<span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a>
+    <a class="btn ghost magnet" href="Maheen-Joga-CV.pdf" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in"><span>CV</span><span class="ico"><svg class="i" aria-hidden="true"><use href="#ar"/></svg></span></span></a>
   </div>
-  <footer class="foot"><span>© 2026 Maheen Joga</span><span>Berlin, <time class="clock">--:--</time> local time</span><a href="#top">Back to top</a></footer>
+  <footer class="foot"><span>© Maheen Joga</span><span>Berlin, Germany</span><a href="#top">Back to top</a></footer>
 </section>
 </div>
 </main>
@@ -640,7 +842,7 @@ const demos = {
   gomoku: { html: `<div class="board" id="gm-b" role="group" aria-label="Gomoku board, 9 by 9"></div><div class="gm-bar"><span id="gm-s" aria-live="polite"></span><button class="d-btn" id="gm-r">New game</button></div>
       <p class="d-note">A small agent written for this page. Simpler than my tournament entry.</p>`,
     init(el) { const N = 9, b = $('#gm-b', el), st = $('#gm-s', el), dirs = [[1, 0], [0, 1], [1, 1], [1, -1]]; let g, over, gid = 0;
-      b.innerHTML = [...Array(N * N)].map((_, i) => `<button tabindex="-1" aria-label="Row ${(i / N | 0) + 1}, column ${i % N + 1}"></button>`).join(''); const cells = $$('button', b);
+      b.innerHTML = [...Array(N * N)].map((_, i) => `<button tabindex="${i ? -1 : 0}" aria-label="Row ${(i / N | 0) + 1}, column ${i % N + 1}"></button>`).join(''); const cells = $$('button', b);
       const at = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? -1 : g[y * N + x];
       // length of the line through (x,y) if `who` plays there, and how many ends stay open
       const line = (x, y, dx, dy, who) => { let n = 1, open = 0; for (const s of [1, -1]) { let i = 1; while (at(x + dx * i * s, y + dy * i * s) === who) { n++; i++; } if (at(x + dx * i * s, y + dy * i * s) === 0) open++; } return [n, open]; };
@@ -653,53 +855,26 @@ const demos = {
         if (bi < 0) { over = true; st.textContent = 'Draw.'; return; } put(bi, 2); if (wins(bi, 2)) { over = true; st.textContent = 'The agent wins. Again?'; } else st.textContent = 'Your move.'; };
       b.addEventListener('click', e => { const i = cells.indexOf(e.target.closest('button')); if (i < 0 || over || g[i]) return; put(i, 1);
         if (wins(i, 1)) { over = true; st.textContent = 'You win. Five in a row.'; return; } st.textContent = 'Thinking'; over = true; const id = gid; setTimeout(() => { if (id !== gid) return; over = false; reply(); }, 260); });
+      b.addEventListener('keydown', e => { const m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: N, ArrowUp: -N }[e.key], i = cells.indexOf(document.activeElement); if (!m || i < 0) return;
+        e.preventDefault(); const c = cells[i + m]; if (!c) return; cells[i].tabIndex = -1; c.tabIndex = 0; c.focus(); });
       $('#gm-r', el).addEventListener('click', reset); reset(); } },
   gantt: { html: `<div class="gantt" id="gantt">${[[[0, 2], [4, 2]], [[2, 2, 1]], [[6, 2]], [[8, 3]]].map((segs, r) => `<div class="g-row"><span>P${r + 1}</span><div class="g-lane">${segs.map(([s, l, h]) => `<i class="${h ? 'hot' : ''}" style="--s:${s};--l:${l}"></i>`).join('')}</div></div>`).join('')}</div>
       <button class="d-btn" id="gt-r">Replay</button><p class="d-note">Illustration. P2 arrives with higher priority and takes the CPU. P1 resumes after it.</p>`,
     init(el) { const g = $('#gantt', el); $('#gt-r', el).addEventListener('click', () => { g.classList.remove('play'); void g.offsetWidth; g.classList.add('play'); }); } }
 };
-const work = [
-  ['sync', '0,167,225', 'Integration', 'SAP, AWS, Python', 'sap-aws-sync', 'Moves business partner data from SAP S/4HANA into AWS the way production integrations must: paging, retries on throttling, delta loads with a watermark, data-quality checks and writes that never overwrite newer data. Live on AWS since December 2026: the first run loaded 7,695 business partners and rejected 2 that failed quality checks. Built in public, real bugs and fixes included.', ['Live on AWS', 'OData V2', 'Lambda, S3, DynamoDB', 'Terraform'], 'https://github.com/Maheen-Joga/sap-aws-sync', 'Repository'],
-  ['cap', '0,143,211', 'SAP BTP', 'SAP CAP, Node.js', 'cap-procurement-service', 'Purchase requisition approvals as a side-by-side SAP extension. The server prices each requisition and routes it by amount to an Approver or a Director. Nobody can approve their own spend, two approvers clicking at once can\'t both win, and every step lands in an audit trail. Suppliers come from the S/4HANA Business Partner API, and blocked ones can\'t be ordered from.', ['20 tests', 'OData V4', 'Segregation of duties'], 'https://github.com/Maheen-Joga/cap-procurement-service', 'Repository'],
-  ['o2c', '41,182,166', 'Data', 'dbt, DuckDB, SQL', 's4-order-analytics', 'Turns S/4HANA sales orders, deliveries and invoices into order-to-cash KPIs. The dbt models deduplicate delta loads, parse OData dates, count an item as delivered only when every partial delivery is in, and leave cancelled invoices out. 36 data tests run on every build, and one flags the orders whose header total disagrees with their items.', ['36 data tests', '18 tests', 'Synthetic S/4 data'], 'https://github.com/Maheen-Joga/s4-order-analytics', 'Repository'],
-  ['vault', '255,106,43', 'Security', 'Python, Flask', 'VaultKey', 'An encrypted password manager. AES-256-GCM entries, PBKDF2 key derivation, bcrypt logins, CSRF checks and an audit log. Ships with a threat model that states its limits.', ['22 tests', 'CI', 'Threat model'], 'https://github.com/Maheen-Joga/vaultkey', 'Repository'],
-  ['slot', '25,194,168', 'Operations', 'Python', 'Warehouse Slotting Optimizer', 'Puts fast-moving items closer to the picker and measures the walk. In the repository benchmark on synthetic orders, popularity slotting cut return-route distance by about 53%.', ['27 tests', 'Forecast backtest', 'Standard library only'], 'https://github.com/Maheen-Joga/warehouse-slotting-optimizer', 'Repository'],
-  ['wort', '74,107,255', 'Language', 'Translation kit', 'WORTZUG', 'A German trainer. Every translation comes back as structured data with formal and colloquial variants and a word-by-word lexicon with der, die, das.', ['24 offline tests', 'Bring your own key'], 'https://github.com/Maheen-Joga/wortzug-kit', 'Repository'],
-  ['bridge', '255,153,0', 'Cloud', 'AWS, Python', 'SAP Event Bridge', 'Takes purchase order events from an SAP system, checks them, and stores each one once. Bad events go to a dead-letter queue. Written as CloudFormation and Lambda, tested against mocked AWS; not yet deployed to a real account.', ['62 tests', 'CloudFormation', 'Mock SAP source'], 'https://github.com/Maheen-Joga/sap-event-bridge', 'Repository'],
-  ['safe', '126,224,168', 'Developer tool', 'Python, Claude skill', 'share-safe', 'Makes logs and error messages safe to paste into a GitHub issue or another AI. API keys, passwords, emails and IPs become placeholders, and the same value always gets the same one, so the log still reads.', ['63 tests', 'Claude skill', 'No dependencies'], 'https://github.com/Maheen-Joga/share-safe', 'Repository'],
-  ['gdpr', '99,185,255', 'Privacy', 'Python, Claude skill', 'dsgvo-audit', 'Scans a website or app for the GDPR problems that get German projects into trouble: Google Fonts from Google, trackers before consent, passwords in logs. Each finding cites the law or ruling and the fix.', ['86 tests', 'Claude skill', '14 rules'], 'https://github.com/Maheen-Joga/dsgvo-audit', 'Repository'],
-  ['shift', '255,170,90', 'HR tech', 'Python', 'ArbZG Shift Check', 'Checks shift rosters against the German Working Hours Act: daily hours, breaks, the 11-hour rest, Sundays, holidays and night work. Every finding names its section. Built from what I see in warehouse rostering.', ['126 tests', 'All 16 states', 'Not legal advice'], 'https://github.com/Maheen-Joga/arbzg-shift-check', 'Repository'],
-  ['brief', '230,200,120', 'Everyday Germany', 'Python, Claude skill', 'german-letters', 'Writes the formal German letter you need, cancellation, objection or GDPR request, laid out to DIN 5008, with the deadline worked out and every paragraph explained in English.', ['72 tests', 'Claude skill', 'DIN 5008'], 'https://github.com/Maheen-Joga/german-letters', 'Repository'],
-  ['miet', '196,160,255', 'Everyday Germany', 'Python, Claude skill', 'mietvertrag-check', 'Reads a German rental contract and flags the clauses courts have struck down: fixed renovation schedules, oversized deposits, small-repair caps, pet bans. Each finding quotes the clause and cites the BGH ruling or BGB section, in English or German.', ['73 tests', 'Claude skill', '27 rules'], 'https://github.com/Maheen-Joga/mietvertrag-check', 'Repository'],
-  ['nk', '255,190,120', 'Everyday Germany', 'Python, Claude skill', 'nebenkosten-check', 'Checks a German service-charge statement before you pay the back payment: whether it came after the 12-month deadline, costs a landlord may not pass on, missing details and wrong sums, each with its legal basis. Being built in public, step by step.', ['In progress', 'Claude skill', '§ 556 BGB'], 'https://github.com/Maheen-Joga/nebenkosten-check', 'Repository'],
-  ['cv', '120,200,255', 'Careers', 'Python, Claude skill', 'lebenslauf', 'A German CV and cover letter from one JSON file: tabular, newest first, CEFR language levels. Checks what German recruiters check, compares the CV with the job ad and converts foreign grades to the German scale.', ['67 tests', 'Claude skill', 'No dependencies'], 'https://github.com/Maheen-Joga/lebenslauf', 'Repository'],
-  ['dawn', '255,196,107', 'Client work', 'Cloudflare', 'Rising Tutors', 'Website for a coaching class in Bharuch, India, built around a sunrise that follows the visitor down the page. Plus a question-paper builder on Cloudflare Workers and D1. Launching soon.', ['Client project', 'Pages, Workers, D1', 'SEO setup'], 'https://risingtutors.in', 'risingtutors.in'],
-  ['gomoku', '154,107,255', 'Game AI', 'University', 'Gomoku Agent', 'A five-in-a-row playing agent, built to compete in my university AI tournament. Play a round against a smaller cousin of it.', ['Tournament entry'], '', 'Tournament code not public yet'],
-  ['gantt', '255,92,138', 'Research', 'Operating systems', 'PA-ESJF Scheduling', 'A hybrid CPU scheduling algorithm that combines Enhanced Shortest Job First with preemptive priority. Co-authored paper.', ['Co-authored', 'Submitted for publication'], '', 'Paper submitted, not public yet']
-];
-const stack = $('#stack');
-stack.innerHTML = work.map(([d, tint, kind, tech, title, text, chips, url, label], i) => `
-  <article class="proj" style="--i:${i};--tint-c:${tint}"><div class="proj-in"><div class="proj-core">
-    <div class="proj-copy">
-      <div class="proj-meta"><span>${String(i + 1).padStart(2, '0')} / ${String(work.length).padStart(2, '0')} · ${kind}</span><span>${tech}</span></div>
-      <h3>${title}</h3><p>${text}</p>
-      <ul class="chips">${chips.map(c => `<li>${c}</li>`).join('')}</ul>
-      <div class="proj-foot">${url ? `<a class="btn ghost magnet" href="${url}" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">${label}<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>` : label}</div>
-    </div>
-    <div class="demo" data-r style="--d:.12s" data-demo="${d}">${demos[d].html}</div>
-  </div><i class="proj-dim"></i></div></article>`).join('');
 const projs = $$('.proj'), projIn = $$('.proj-in'), projDim = $$('.proj-dim'), projP = projs.map(() => -1);
-$$('.demo').forEach(el => demos[el.dataset.demo].init(el));
+const build = el => { const d = demos[el.dataset.demo]; el.innerHTML = d.html; d.init(el);
+  $$('.d-tabs button', el).forEach((b, i, all) => { const mark = () => all.forEach(x => x.setAttribute('aria-pressed', x.classList.contains('on'))); mark(); b.addEventListener('click', mark); }); };
+$$('.proj .demo').forEach(build);
+$$('.row').forEach(r => r.addEventListener('toggle', () => { const el = $('.demo', r);
+  if (r.open && !el.firstChild) { build(el); const g = $('.gantt', el); if (g) g.classList.add('play'); } measure(); }));
 if (fine) $$('.proj-core').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
 
 // ---------- text splitting ----------
 $$('.name>span').forEach((s, j) => s.innerHTML = [...s.textContent].map((c, i) => `<i style="--i:${i + j * 6}">${c}</i>`).join(''));
-const st = $('#scrubtext'), keys = ['Berlin.', 'warehouse', 'floor,', 'books.'];
+const st = $('#scrubtext'), keys = ['business', 'data', 'right,'];
 st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span${keys.includes(w) ? ' class="k"' : ''}>${w}</span>`).join(' ');
 const words = $$('span', st);
-const mqA = $('#mqA'), mqB = $('#mqB'), row = a => [...a, ...a].map(s => `<span>${s}</span><b></b>`).join('');
-mqA.innerHTML = row(['SAP S/4HANA', 'SAP CAP', 'OData', 'AWS Lambda', 'DynamoDB', 'Terraform', 'dbt', 'DuckDB', 'Python', 'SQL']);
-mqB.innerHTML = row(['Integration', 'Cloud', 'Data', 'Security', 'Operations', 'Integration', 'Cloud', 'Data', 'Security', 'Writing']);
 
 // ---------- layout cache: all reads happen here, never in the frame loop ----------
 const nav = $('#nav'), hero = $('.hero'), heroIn = $('#heroIn'), heroDim = $('#heroDim'), heroCopy = $('#heroCopy'), nameEl = $('#name'), n1 = $('.n1'), n2 = $('.n2'),
@@ -719,7 +894,7 @@ function measure() {
   const H = projs[0].offsetHeight, base = top(stack), gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
   M = { st: [top(st), st.offsetHeight], stops: [top(stops), stops.offsetHeight], stopAt: stopEls.map(e => e.offsetTop / stops.offsetHeight),
     H, start: projs.map((p, i) => base + i * (H + gap) - (parseFloat(getComputedStyle(p).top) || 0)),
-    wr: top(writing), ct: top(contact), doc: root.scrollHeight - vh, mqA: mqA.scrollWidth / 2, mqB: mqB.scrollWidth / 2 };
+    wr: top(writing), ct: top(contact), doc: root.scrollHeight - vh };
   first = true;
 }
 
@@ -744,7 +919,7 @@ if (fine) {
 }
 
 // ---------- painters: transform and opacity only ----------
-let sy = scrollY, lastY = scrollY, vel = 0, dir = 1, xa = 0, xb = 0, sk = 0, heroOff = false, first = true, lastF = -1;
+let sy = scrollY, heroOff = false, first = true, lastF = -1;
 function heroPaint() {
   const p = clamp(sy / vh);
   if (p >= 1) { if (!heroOff) { hero.style.visibility = 'hidden'; heroOff = true; } return; }
@@ -768,7 +943,7 @@ function scrollPaint() {
   heroPaint();
   if (F.about && !reduce) { // words light up in reading order
     const f = clamp((sy + vh * .85 - M.st[0]) / (M.st[1] + vh * .3)) * (words.length + 6);
-    if (f !== lastF) { lastF = f; for (let i = 0; i < words.length; i++) { const o = (.16 + .84 * clamp((f - i) / 6)).toFixed(2); if (words[i]._o !== o) words[i].style.opacity = words[i]._o = o; } }
+    if (f !== lastF) { lastF = f; for (let i = 0; i < words.length; i++) { const o = (.5 + .5 * clamp((f - i) / 6)).toFixed(2); if (words[i]._o !== o) words[i].style.opacity = words[i]._o = o; } }
   }
   if (stackOn && F.work) for (let i = 0; i < projs.length - 1; i++) { // each card sinks back as the next one lands on it
     const p = clamp((sy - (M.start[i + 1] - M.H)) / M.H);
@@ -783,7 +958,7 @@ function scrollPaint() {
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.033, (now - last) / 1000) || .016; last = now;
-  const y = scrollY; vel += ((y - lastY) / dt - vel) * .14; lastY = y;
+  const y = scrollY;
   let scr = first; const d = y - sy;
   if (Math.abs(d) > .25) { sy += d * (reduce ? 1 : Math.min(1, dt * 12)); scr = true; } else if (d) { sy = y; scr = true; }
   let ptr = false;
@@ -794,12 +969,6 @@ function frame(now) {
     for (const m of mags) if (!(m.x.rest && m.y.rest)) m.el.style.transform = `translate3d(${m.x.step(dt)}px,${m.y.step(dt)}px,0)`;
   }
   if (scr) scrollPaint(); else if (ptr) { heroPaint(); if (F.writing) bookPaint(); }
-  if (F.mq && !reduce) { // marquee rows run against each other and lean with scroll speed
-    if (Math.abs(vel) > 8) dir = vel > 0 ? 1 : -1;
-    const v = (45 + Math.min(1400, Math.abs(vel)) * .5) * dt * dir; sk += (clamp(vel / 260, -7, 7) - sk) * .12;
-    xa -= v; if (xa < -M.mqA) xa += M.mqA; if (xa > 0) xa -= M.mqA; xb += v; if (xb > 0) xb -= M.mqB; if (xb < -M.mqB) xb += M.mqB;
-    mqA.style.transform = `translate3d(${xa}px,0,0) skewX(${-sk}deg)`; mqB.style.transform = `translate3d(${xb}px,0,0) skewX(${-sk}deg)`;
-  }
   first = false; requestAnimationFrame(frame);
 }
 
@@ -818,8 +987,7 @@ document.addEventListener('click', e => {
   const t = $(a.getAttribute('href')); if (!t) return;
   e.preventDefault(); setMenu(false); scrollTo({ top: t.id === 'top' ? 0 : top(t), behavior: reduce ? 'auto' : 'smooth' });
 });
-const clocks = $$('.clock'), fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
-const tick = () => clocks.forEach(c => c.textContent = fmt.format(new Date())); tick(); setInterval(tick, 30000);
+
 
 measure(); addEventListener('resize', measure); wide.addEventListener('change', measure);
 if (document.fonts) document.fonts.ready.then(measure);
