@@ -157,6 +157,27 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chips li{font-size:.75rem;padding:.2rem .7rem;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ln);color:#CBD2E0}
 .proj-foot{margin-top:auto;padding-top:.75rem;color:var(--mut);font-size:.8125rem}
+/* the rest of the work: compact tiles, a demo opens on request */
+.more-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;padding:4rem calc(var(--gut) - clamp(.5rem,2vw,1.5rem)) 1.25rem}
+.more-head h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+.more-head p{color:var(--mut);font-size:.875rem;max-width:28rem}
+.tiles{display:grid;grid-template-columns:1fr;gap:.75rem}
+.tile{position:relative;border-radius:1.4rem;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;
+  background:radial-gradient(80% 90% at 100% 0%,rgba(var(--tint-c),.16),transparent 60%),var(--card);box-shadow:inset 0 0 0 1px rgba(243,238,228,.09)}
+.tile .proj-meta{font-size:.625rem}
+.tile h4{font:700 1.3rem/1.15 var(--display);letter-spacing:-.02em}
+.tile-sum,.tile-full{color:var(--mut);font-size:.875rem;line-height:1.45}
+.tile-sum[hidden]{display:none}
+.tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:auto;padding-top:.35rem;font-size:.8125rem;color:var(--mut)}
+.tile-foot a{color:var(--ivory);text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:.2em}
+.tile-body{display:grid;gap:1rem;padding-top:.25rem}
+.tile-body[hidden]{display:none}
+.tile.open{grid-column:1/-1}
+.tile.extra{display:none}
+.tiles.all .tile.extra{display:flex}
+.more-btn{display:flex;margin:1.25rem auto 0}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.tile.open .tile-body{grid-template-columns:5fr 6fr;align-items:start}}
 .demo{position:relative;border-radius:1.4rem;background:rgba(6,9,20,.55);box-shadow:inset 0 0 0 1px var(--ln);padding:1.35rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;min-height:17rem;overflow:hidden}
 .d-label{font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .d-note{font-size:.78rem;line-height:1.45;color:var(--mut)}
@@ -399,6 +420,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
     <p data-r style="--d:.1s">Each card runs a small live piece of the idea. Type, toggle, play.</p>
   </header>
   <div class="stack" id="stack"></div>
+  <div class="more-head"><h3>More projects</h3><p id="moreCount"></p></div>
+  <div class="tiles" id="tiles"></div>
+  <button class="d-btn more-btn" id="moreBtn" aria-controls="tiles" aria-expanded="false"></button>
 </section>
 
 <section class="path" id="path">
@@ -677,8 +701,9 @@ const work = [
   ['gomoku', '154,107,255', 'Game AI', 'University', 'Gomoku Agent', 'A five-in-a-row playing agent, built to compete in my university AI tournament. Play a round against a smaller cousin of it.', ['Tournament entry'], '', 'Tournament code not public yet'],
   ['gantt', '255,92,138', 'Research', 'Operating systems', 'PA-ESJF Scheduling', 'A hybrid CPU scheduling algorithm that combines Enhanced Shortest Job First with preemptive priority. Co-authored paper.', ['Co-authored', 'Submitted for publication'], '', 'Paper submitted, not public yet']
 ];
-const stack = $('#stack');
-stack.innerHTML = work.map(([d, tint, kind, tech, title, text, chips, url, label], i) => `
+// the first few get the full card with a live demo; the rest are compact tiles so the page stays short on phones
+const FEATURED = 4, SHOWN = 6;
+const card = ([d, tint, kind, tech, title, text, chips, url, label], i) => `
   <article class="proj" style="--i:${i};--tint-c:${tint}"><div class="proj-in"><div class="proj-core">
     <div class="proj-copy">
       <div class="proj-meta"><span>${String(i + 1).padStart(2, '0')} / ${String(work.length).padStart(2, '0')} · ${kind}</span><span>${tech}</span></div>
@@ -687,9 +712,31 @@ stack.innerHTML = work.map(([d, tint, kind, tech, title, text, chips, url, label
       <div class="proj-foot">${url ? `<a class="btn ghost magnet" href="${url}" target="_blank" rel="noopener" data-cur="Open"><span class="btn-in">${label}<span class="ico"><svg class="i"><use href="#ar"/></svg></span></span></a>` : label}</div>
     </div>
     <div class="demo" data-r style="--d:.12s" data-demo="${d}">${demos[d].html}</div>
-  </div><i class="proj-dim"></i></div></article>`).join('');
+  </div><i class="proj-dim"></i></div></article>`;
+const firstLine = t => (t.match(/^.+?[.!?](?=\s|$)/) || [t])[0];
+const tile = ([d, tint, kind, tech, title, text, chips, url, label], i) => `
+  <article class="tile${i >= SHOWN ? ' extra' : ''}" style="--tint-c:${tint}">
+    <div class="proj-meta"><span>${kind}</span><span>${tech}</span></div>
+    <h4>${title}</h4><p class="tile-sum">${firstLine(text)}</p>
+    <ul class="chips">${chips.map(c => `<li>${c}</li>`).join('')}</ul>
+    <div class="tile-body" id="tb-${d}" hidden><p class="tile-full">${text}</p><div class="demo" data-r data-demo="${d}"></div></div>
+    <div class="tile-foot"><button class="d-btn tile-try" aria-expanded="false" aria-controls="tb-${d}">Try the demo</button>${url ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : `<span>${label}</span>`}</div>
+  </article>`;
+const stack = $('#stack'), tiles = $('#tiles'), moreBtn = $('#moreBtn'), rest = work.slice(FEATURED);
+stack.innerHTML = work.slice(0, FEATURED).map(card).join('');
+tiles.innerHTML = rest.map(tile).join('');
+$('#moreCount').textContent = `${rest.length} more, from SAP and cloud to everyday German paperwork. Each one has a live demo.`;
+const moreLabel = () => moreBtn.textContent = tiles.classList.contains('all') ? 'Show fewer' : `Show all ${rest.length}`;
+if (rest.length <= SHOWN) moreBtn.hidden = true; else moreLabel();
+moreBtn.addEventListener('click', () => { const all = tiles.classList.toggle('all'); moreBtn.setAttribute('aria-expanded', all); moreLabel();
+  if (!all) scrollTo({ top: top(tiles) - 120, behavior: reduce ? 'auto' : 'smooth' }); requestAnimationFrame(measure); });
+tiles.addEventListener('click', e => { const b = e.target.closest('.tile-try'); if (!b) return;
+  const t = b.closest('.tile'), body = $('.tile-body', t), el = $('.demo', body), open = body.hidden;
+  if (open && !el.dataset.ready) { el.dataset.ready = 1; el.innerHTML = demos[el.dataset.demo].html; demos[el.dataset.demo].init(el); }
+  body.hidden = !open; $('.tile-sum', t).hidden = open; t.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close demo' : 'Try the demo'; requestAnimationFrame(measure); });
 const projs = $$('.proj'), projIn = $$('.proj-in'), projDim = $$('.proj-dim'), projP = projs.map(() => -1);
-$$('.demo').forEach(el => demos[el.dataset.demo].init(el));
+$$('.demo', stack).forEach(el => demos[el.dataset.demo].init(el));
 if (fine) $$('.proj-core').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
 
 // ---------- text splitting ----------
